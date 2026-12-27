@@ -10,10 +10,10 @@
 <meta property="og:title" content="MK Ride">
 <meta property="og:type" content="website">
 <meta property="og:description" content="Book a taxi or school run service, in Milton Keynes">
-<meta property="og:image" content="https://mkride.co.uk/assets/images/card.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="800">
+<meta property="og:image" content="https://mkride.co.uk/assets/images/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://mkride.co.uk">
 <meta property="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mkride.co.uk">
@@ -21,430 +21,452 @@
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap">
 <style>
 /* ---------- Base ---------- */
 :root{
-  --pad-x:3rem;          /* side padding of the page and its panels */
-  --pad-y:3rem;          /* top padding of the page */
-  --panel:2rem;          /* top and bottom padding of the panels */
-  --text-gap:.375rem;    /* space between headings and text */
-  --foot-gap:.5rem;      /* space under each footer heading */
+  --ink:#1d1d1f;                     /* text */
+  --soft:#6e6e73;                    /* quieter text */
+  --tint:#f5f5f7;                    /* cards, footer and grey buttons */
+  --tint-2:#e8e8ed;                  /* the same when pointed at */
+  --brand:#fdc52d;                   /* MK Ride yellow */
+  --side:clamp(20px,5vw,48px);       /* space at each side of the page */
+  --gap:clamp(12px,1.5vw,20px);      /* space between cards */
+  --round:clamp(22px,2.2vw,30px);    /* corners of the cards and the map */
   --car:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22160%20240%20705%20540%22%3E%3Crect%20x%3D%22452%22%20y%3D%22250%22%20width%3D%22120%22%20height%3D%2270%22%20rx%3D%2230%22%20fill%3D%22%232d2d3a%22/%3E%3Cpath%20d%3D%22M290%20470C320%20360%20370%20330%20440%20330H585C655%20330%20705%20360%20735%20470Z%22%20fill%3D%22%23fdc52d%22/%3E%3Cpath%20d%3D%22M340%20470C360%20410%20390%20390%20440%20390H585C635%20390%20665%20410%20685%20470Z%22%20fill%3D%22%23d0eefa%22/%3E%3Cpath%20d%3D%22M290%20470H735C820%20478%20855%20530%20855%20600V640Q855%20680%20805%20680H220Q170%20680%20170%20640V600C170%20530%20205%20478%20290%20470Z%22%20fill%3D%22%23fdc52d%22/%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22690%22%20r%3D%2278%22%20fill%3D%22%232d2d3a%22/%3E%3Ccircle%20cx%3D%22694%22%20cy%3D%22690%22%20r%3D%2278%22%20fill%3D%22%232d2d3a%22/%3E%3C/svg%3E");
 }
-*,*::before,*::after{box-sizing:border-box}
-*{margin:0;padding:0}
-html{background:#fff;font-size:18pt}
-body{min-width:320px;overflow-x:hidden;overflow-wrap:break-word;color:#0b0b0b;font:400 1rem/1 'Sora',sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:none}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{display:flex;flex-direction:column;min-width:320px;min-height:100vh;min-height:100svh;background:#fff;color:var(--ink);font:400 1.0625rem/1.5 'Sora',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-align:center;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 ul{list-style:none}
-a{color:inherit;transition:color .25s ease}
-@media(max-width:1680px){html{font-size:13pt}}
-@media(max-width:980px){html{font-size:11pt}}
-@media(max-width:736px){:root{--pad-x:2rem;--text-gap:.28125rem}}
-@media(max-width:480px){:root{--foot-gap:.4375rem}}
-@media(max-width:360px){:root{--pad-x:1.5rem;--pad-y:2.25rem;--panel:1.5rem;--foot-gap:.375rem}}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
 /* ---------- Page ---------- */
-.site{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;min-height:100svh;padding:1.5rem;overflow:hidden}
-.page{width:40rem;max-width:100%;padding:var(--pad-y) var(--pad-x) 0}
-.page>section{display:none}
-.page>section.active{display:block}
-.logo{display:block;width:5rem}
-.logo img{display:block;width:100%;height:auto}
+header{padding:clamp(36px,4.2vw,56px) var(--side) clamp(20px,1.9vw,26px)}
+.logo{display:block;width:clamp(66px,5.8vw,80px);margin:0 auto;border-radius:8px}
+.logo svg{display:block;width:100%;height:auto}
+main{flex:1;padding:0 var(--side) clamp(72px,8.5vw,120px)}
+main>section{display:none}
+main>section.active{display:block}
+main.moved>section.active{animation:appear .45s ease both}
+@keyframes appear{from{opacity:0}}
 
 /* ---------- Text ---------- */
-h1{color:#000;font-size:2em;font-weight:700;line-height:1.5;letter-spacing:-.02em}
-.text{color:#000;line-height:1.5}
-.text p+p{margin-top:1rem}
-.text a{text-decoration:underline}
-.text a:hover{text-decoration:none}
-section>h1:not(:first-child),section>.text:not(:first-child){margin-top:var(--text-gap)}
-section>h1:not(:last-child),section>.text:not(:last-child){margin-bottom:var(--text-gap)}
-@media(max-width:736px){h1{letter-spacing:0}}
-@media(max-width:360px){h1{font-size:1.5em}}
+h1,h2,.lead{text-wrap:balance}
+h1{font-size:clamp(2.25rem,1.1rem + 4.9vw,5rem);font-weight:600;line-height:1.1;letter-spacing:-.03em}
+.lead{max-width:44rem;margin:.6em auto 0;color:var(--soft);font-size:clamp(1.1875rem,.95rem + 1vw,1.75rem);line-height:1.4}
+.text{max-width:42rem;margin:clamp(20px,2.2vw,32px) auto 0;font-size:clamp(1.0625rem,.98rem + .4vw,1.3125rem);line-height:1.5;text-wrap:balance}
+.text.long{text-wrap:pretty}
+.text p+p{margin-top:1em}
+.text a{text-underline-offset:.2em}
+.next{margin-top:clamp(56px,7vw,104px);font-size:clamp(1.625rem,1.1rem + 2.2vw,3rem);font-weight:600;line-height:1.15;letter-spacing:-.025em}
+.keep{white-space:nowrap}
 
-/* ---------- Panels wider than the text ---------- */
-.panel{margin:0 calc(var(--pad-x) * -1);padding:var(--panel) var(--pad-x);background:#ededed}
-.wide{position:relative;left:50%;width:100vw;margin-left:-50vw}
-.wide>div{max-width:40rem;margin:0 auto;padding:var(--panel) var(--pad-x)}
-
-/* ---------- Footer ---------- */
-footer{margin-top:4rem}
-footer .panel{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
-footer .links{padding-top:calc(1rem + var(--foot-gap))}
-footer h2{color:#000;font-size:.875em;font-weight:600;line-height:.75;margin-bottom:var(--foot-gap)}
-footer ul{font-size:.875em;line-height:1.5}
-footer a{display:block;color:#424242;text-decoration:none}
-footer a:hover{text-decoration:underline}
-footer .owner{grid-column:1/3;font-size:.75em;line-height:1.5}
-footer .owner a{color:#000}
-footer .social{display:flex;justify-content:flex-end;gap:.75rem;font-size:1.25em}
-footer .social a{width:1em;height:1em}
-footer .social svg{display:block;width:100%;height:100%;fill:#000}
-@media(max-width:736px){
-  footer .panel{grid-template-columns:1fr}
-  footer .owner{grid-column:auto;margin-bottom:2rem}
-}
-@media(max-width:360px){footer .panel{gap:1.5rem}footer .owner{margin-bottom:1.5rem}footer .social{gap:.5625rem}}
-
-/* ---------- Home ---------- */
-.book{display:inline-block;margin:8px 0 16px;padding:15px 36px;border-radius:999px;background:#fdc52d;color:#0b0b0b;font-weight:600;line-height:1.2;text-decoration:none;transition:background .2s}
-.book:hover{background:#f2b91c}
-.book:focus-visible{outline:2px solid #0b0b0b;outline-offset:3px}
-#map{height:420px;border-radius:14px;overflow:hidden;background:#f6f6f3}
-#map .maplibregl-ctrl-attrib{font-size:9px!important;min-height:18px!important}
-#map .maplibregl-ctrl-attrib a{color:#888!important}
-#map .maplibregl-marker{will-change:transform}
-#map .pin{display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.2)}
-#map .car{width:38px;height:30px;background:var(--car) center/contain no-repeat;transition:transform .35s ease;transform:scaleX(var(--flip,1))}
-
-/* ---------- Cards and dropdowns ---------- */
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:420px){.cards{grid-template-columns:1fr}}
-.card{background:#f6f6f3;border-radius:14px;padding:18px}
-.card h3{font-size:.95rem;font-weight:600}
-.icon{display:grid;place-items:center;width:36px;height:36px;margin-bottom:12px;border-radius:10px;background:#fff}
-.icon svg{width:20px;height:20px;stroke:#0b0b0b;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tip{position:relative;cursor:pointer;outline:none}
-.tip .hint{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.6px solid #9a9a93;color:#9a9a93;font-size:11px;font-weight:600}
-.tip .answer{position:absolute;inset:0;display:flex;align-items:center;padding:18px;border-radius:14px;background:#0b0b0b;color:#fff;font-size:.85rem;line-height:1.45;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
-.tip:hover .answer,.tip:focus .answer{opacity:1;visibility:visible}
-.drop summary,.drop .options a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#f6f6f3;font-size:.95rem;font-weight:600;text-decoration:none}
-.drop summary{list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+/* ---------- Buttons ---------- */
+.button,.drop summary,.drop .options a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 clamp(22px,7vw,30px);border:0;border-radius:999px;background:var(--brand);font-size:clamp(.9375rem,4.3vw,1.0625rem);font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;transition:background .2s}
+.button{min-width:112px;margin-top:clamp(24px,2.5vw,34px)}
+.button:active{background:#f2b91c}
+.drop{margin-top:12px}
+.drop summary,.drop .options a{min-height:44px;padding:0 20px;background:var(--tint);font-size:.9375rem}
+.drop summary{list-style:none;-webkit-user-select:none;user-select:none}
 .drop summary::-webkit-details-marker{display:none}
-.drop summary svg{width:16px;height:16px;stroke:#0b0b0b;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.drop summary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
 .drop[open] summary svg{transform:rotate(180deg)}
-.drop .cards{margin-top:14px}
-.drop .options{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.drop .options{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px;animation:appear .35s ease both}
+
+/* ---------- Icons with a label under them ---------- */
+.icon{display:block;width:36px;height:36px;margin:0 auto;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(32px,4vw,48px) 24px;max-width:860px;margin:clamp(32px,4vw,48px) auto 0;animation:appear .35s ease both}
+.icons.six{grid-template-columns:repeat(3,1fr);max-width:720px}
+.icons li{font-weight:600;line-height:1.35;text-wrap:balance}
+.icons .icon{margin-bottom:12px}
+@media(max-width:640px){.icons,.icons.six{grid-template-columns:repeat(2,1fr);gap:32px 16px}}
+
+/* ---------- Cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;gap:var(--gap);max-width:980px;margin:clamp(28px,3.6vw,52px) auto 0}
+.cards.one{grid-template-columns:1fr}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:700px){.cards.pair,.cards.three{grid-template-columns:1fr;grid-auto-rows:auto}}
+.card{position:relative;overflow:hidden;padding:clamp(28px,3.4vw,44px) clamp(14px,3vw,40px);border-radius:var(--round);background:var(--tint)}
+.card h2,.card h3{font-size:clamp(1rem,.88rem + .55vw,1.5rem);font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.card .icon{margin-bottom:clamp(12px,1.4vw,18px)}
+.card h2+p,.card h3+p,.card h3+ul{margin-top:.5em;color:var(--soft);line-height:1.45;text-wrap:balance}
+.card li+li{margin-top:.35em}
+
+/* Cards that turn over to say more */
+.flip{padding-bottom:clamp(64px,5.6vw,76px);cursor:pointer}
+.more{position:absolute;right:clamp(12px,1.4vw,20px);bottom:clamp(12px,1.4vw,20px);z-index:2;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:var(--tint-2);cursor:pointer;transition:background .2s}
+.more svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;transition:transform .3s ease}
+.open .more svg{transform:rotate(45deg)}
+.flip .answer{position:absolute;inset:0;z-index:1;display:grid;place-content:center;margin:0;padding:16px clamp(14px,3.4vw,48px) 52px;background:var(--tint);color:var(--soft);font-size:clamp(.9375rem,.85rem + .4vw,1.1875rem);font-weight:600;line-height:1.4;text-wrap:balance;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
+.open .answer{opacity:1;visibility:visible}
+.answer b{color:var(--ink);font-weight:600}
 
 /* ---------- Animated graphics ---------- */
-.graphic{position:relative;overflow:hidden;padding:18px 18px 28px;border-radius:14px;background:#f6f6f3}
-.graphic .name{display:flex;align-items:center;gap:8px;margin-bottom:22px;font-size:.95rem;font-weight:600}
-.graphic .name svg{width:18px;height:18px;stroke:#0b0b0b;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.graphic input{position:absolute;opacity:0;pointer-events:none}
-.graphic label{position:absolute;right:14px;bottom:14px;z-index:3;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.08);cursor:pointer;transition:background .2s}
-.graphic label:hover{background:rgba(0,0,0,.14)}
-.graphic label svg{width:16px;height:16px;stroke:#0b0b0b;fill:none;stroke-width:2.4;stroke-linecap:round;transition:transform .3s ease}
-.graphic .info{position:absolute;inset:0;z-index:2;display:flex;align-items:center;padding:22px 22px 60px;background:#f6f6f3;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
-.graphic .info p{color:#8e8e88;font-size:1.05rem;font-weight:600;line-height:1.45;transform:translateY(8px);transition:transform .35s ease}
-.graphic .info b{color:#0b0b0b;font-weight:600}
-.graphic input:checked~.info{opacity:1;visibility:visible}
-.graphic input:checked~.info p{transform:none}
-.graphic input:checked~label svg{transform:rotate(45deg)}
-.graphic input:focus-visible~label{outline:2px solid #0b0b0b;outline-offset:2px}
+.graphic{display:flex;flex-direction:column;align-items:center;min-height:clamp(340px,34vw,460px)}
+.graphic h2{font-size:clamp(1.375rem,1.15rem + .9vw,2rem);letter-spacing:-.02em}
+.graphic .art{margin:auto}
+.graphic .answer{padding:20px clamp(20px,6vw,72px) 56px;font-size:clamp(1.0625rem,.93rem + .6vw,1.4375rem)}
 
 /* School run, sorted */
-.school{padding-bottom:20px}
-.school .name{margin-bottom:18px}
-.school .road{position:relative;height:44px;margin:0 4px 18px}
-.school .road::before{content:"";position:absolute;left:30px;right:30px;top:50%;border-top:2px dashed #cfcfc8}
-.school .end{position:absolute;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:10px;background:#fff center/20px no-repeat}
-.school .from{left:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%230b0b0b%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2011%2012%204l9%207%22/%3E%3Cpath%20d%3D%22M5%2010v10h14V10%22/%3E%3C/svg%3E")}
-.school .to{right:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%230b0b0b%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%209l10-5%2010%205-10%205z%22/%3E%3Cpath%20d%3D%22M6%2011v5c3%202%209%202%2012%200v-5%22/%3E%3C/svg%3E")}
-.school .car{position:absolute;top:50%;left:30px;width:38px;height:30px;margin-top:-22px;background:var(--car) center/contain no-repeat;animation:drive 9s cubic-bezier(.3,.15,.7,.85) infinite}
-.school .days{display:flex;gap:6px}
-.school .days div{flex:1;padding:8px 0;border-radius:8px;background:#fff;color:#9a9a93;font-size:.78rem;font-weight:600;text-align:center;animation:day 45s linear infinite}
+.school{display:block;min-height:0;padding:clamp(28px,4vw,56px) clamp(20px,4vw,64px);font-size:clamp(16px,2vw,26px)}
+.school .road{position:relative;height:2.75em;margin-bottom:1.4em}
+.school .road::before{content:"";position:absolute;left:2em;right:2em;top:50%;border-top:2px dashed #c7c7cc}
+.school .end{position:absolute;top:50%;width:2.5em;height:2.5em;margin-top:-1.25em;border-radius:.7em;background:#fff center/1.35em no-repeat}
+.school .from{left:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231d1d1f%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2011%2012%204l9%207%22/%3E%3Cpath%20d%3D%22M5%2010v10h14V10%22/%3E%3C/svg%3E")}
+.school .to{right:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231d1d1f%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%209l10-5%2010%205-10%205z%22/%3E%3Cpath%20d%3D%22M6%2011v5c3%202%209%202%2012%200v-5%22/%3E%3C/svg%3E")}
+.school .car{position:absolute;top:50%;left:1.9em;width:2.4em;height:1.9em;margin-top:-1.4em;background:var(--car) center/contain no-repeat;animation:drive 9s cubic-bezier(.3,.15,.7,.85) infinite}
+.school .days{display:flex;gap:.4em}
+.school .days div{flex:1;padding:.6em 0;border-radius:.6em;background:#fff;color:var(--soft);font-size:.85em;font-weight:600;line-height:1.2;animation:day 45s linear infinite}
 .school .days div:nth-child(2){animation-delay:9s}
 .school .days div:nth-child(3){animation-delay:18s}
 .school .days div:nth-child(4){animation-delay:27s}
 .school .days div:nth-child(5){animation-delay:36s}
-@keyframes drive{0%,4%{left:30px;opacity:0;transform:scaleX(1)}9%{left:32px;opacity:1}40%,49%{left:calc(100% - 80px);transform:scaleX(1)}51%,55%{left:calc(100% - 80px);transform:scaleX(-1)}88%{left:30px;opacity:1;transform:scaleX(-1)}96%,100%{left:30px;opacity:0;transform:scaleX(-1)}}
-@keyframes day{0%,20%{background:#fdc52d;color:#0b0b0b}21%,100%{background:#fff;color:#9a9a93}}
+@keyframes drive{0%,4%{left:1.9em;opacity:0;transform:scaleX(1)}9%{left:2em;opacity:1}40%,49%{left:calc(100% - 5em);transform:scaleX(1)}51%,55%{left:calc(100% - 5em);transform:scaleX(-1)}88%{left:1.9em;opacity:1;transform:scaleX(-1)}96%,100%{left:1.9em;opacity:0;transform:scaleX(-1)}}
+@keyframes day{0%,20%{background:var(--brand);color:var(--ink)}21%,100%{background:#fff;color:var(--soft)}}
 
 /* Save time */
 @property --time{syntax:'<angle>';inherits:false;initial-value:0deg}
-.clock{position:relative;width:140px;height:140px;margin:0 auto;border-radius:50%;border:3px solid #0b0b0b;background:conic-gradient(#fdc52d 0 var(--time),#fff var(--time) 360deg);animation:fill 6s ease-in-out infinite}
-.clock .tick{position:absolute;left:50%;top:6px;width:3px;height:10px;margin-left:-1.5px;border-radius:2px;background:#0b0b0b;transform-origin:1.5px 61px}
-.clock .hand{position:absolute;left:50%;bottom:50%;width:4px;margin-left:-2px;border-radius:2px;background:#0b0b0b;transform-origin:2px 100%}
-.clock .hour{height:34px}
-.clock .minute{height:52px;animation:spin 6s ease-in-out infinite}
-.clock .centre{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-5px 0 0 -5px;border-radius:50%;background:#000}
+.clock,.globe{width:10em;height:10em;border:.2em solid var(--ink);border-radius:50%;font-size:clamp(16px,1.5vw,20px)}
+.clock{position:relative;background:conic-gradient(var(--brand) 0 var(--time),#fff var(--time) 360deg);animation:fill 6s ease-in-out infinite}
+.clock i{position:absolute;left:50%;border-radius:1em;background:var(--ink)}
+.clock .tick{top:.4em;width:.2em;height:.7em;margin-left:-.1em;transform-origin:50% 4.4em}
+.clock .hand{bottom:50%;width:.28em;margin-left:-.14em;transform-origin:50% 100%}
+.clock .hour{height:2.4em}
+.clock .minute{height:3.6em;animation:spin 6s ease-in-out infinite}
+.clock .centre{top:50%;width:.8em;height:.8em;margin:-.4em 0 0 -.4em}
 @keyframes fill{0%,10%{--time:0deg}55%,85%{--time:120deg}100%{--time:0deg}}
 @keyframes spin{0%,10%{transform:rotate(0deg)}55%,85%{transform:rotate(120deg)}100%{transform:rotate(0deg)}}
 
 /* Reduce stress */
-.stress .name{margin-bottom:10px}
-.stress .scribble{display:block;width:100%;max-width:300px;height:170px;margin:0 auto;overflow:visible}
+.scribble{display:block;width:min(100%,clamp(240px,24vw,320px));height:auto;overflow:visible}
 
 /* Better for the planet */
-.planet .name svg{stroke:#0f7a4a}
-.globe{width:140px;height:140px;margin:0 auto;border-radius:50%;border:3px solid #0b0b0b;background:#5fb7e5 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20fill%3D%22%234fbf7a%22%3E%3Cpath%20d%3D%22M18%2022c8-8%2022-9%2028-3%205%205-1%2012%204%2017%204%204%202%2011-5%2012-9%201-12%208-19%206-8-2-14-12-13-20%201-5%202-9%205-12z%22/%3E%3Cpath%20d%3D%22M58%2010c10-2%2022%204%2028%2012%204%206-2%2010-8%209-7-1-9%205-15%204-6-1-11-6-10-13%200-6%201-11%205-12z%22/%3E%3Cpath%20d%3D%22M60%2050c8-3%2018%201%2022%208%203%206-1%2015-7%2020-6%205-15%208-20%204-5-4-2-11-4-17-2-6%203-13%209-15z%22/%3E%3Cpath%20d%3D%22M22%2070c6-2%2012%202%2013%208%201%207-5%2014-12%2014-5%200-9-5-9-10%200-5%203-11%208-12z%22/%3E%3C/svg%3E") 0 0/140px 140px repeat-x;animation:turn 16s linear infinite}
-@keyframes turn{to{background-position:140px 0}}
+.globe{background:#5fb7e5 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20fill%3D%22%234fbf7a%22%3E%3Cpath%20d%3D%22M18%2022c8-8%2022-9%2028-3%205%205-1%2012%204%2017%204%204%202%2011-5%2012-9%201-12%208-19%206-8-2-14-12-13-20%201-5%202-9%205-12z%22/%3E%3Cpath%20d%3D%22M58%2010c10-2%2022%204%2028%2012%204%206-2%2010-8%209-7-1-9%205-15%204-6-1-11-6-10-13%200-6%201-11%205-12z%22/%3E%3Cpath%20d%3D%22M60%2050c8-3%2018%201%2022%208%203%206-1%2015-7%2020-6%205-15%208-20%204-5-4-2-11-4-17-2-6%203-13%209-15z%22/%3E%3Cpath%20d%3D%22M22%2070c6-2%2012%202%2013%208%201%207-5%2014-12%2014-5%200-9-5-9-10%200-5%203-11%208-12z%22/%3E%3C/svg%3E") 0 0/10em 10em repeat-x;animation:turn 16s linear infinite}
+@keyframes turn{to{background-position:10em 0}}
 
-@media(prefers-reduced-motion:reduce){
-  .school .car,.school .days div,.clock,.clock .minute,.globe{animation:none}
-  .school .days div{background:#fdc52d;color:#0b0b0b}
-  .clock{--time:120deg}
-  .clock .minute{transform:rotate(120deg)}
+/* ---------- Coverage map ---------- */
+#map{width:100%;max-width:1200px;height:clamp(450px,66vh,660px);margin:clamp(36px,4.4vw,60px) auto 0;border-radius:var(--round);overflow:hidden;background:var(--tint);font:inherit}
+#map .pin{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.18);will-change:transform}
+#map .car{width:38px;height:30px;background:var(--car) center/contain no-repeat;transition:transform .35s ease;transform:scaleX(var(--flip,1))}
+#map .maplibregl-ctrl-group{overflow:hidden;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.14)}
+#map .maplibregl-ctrl-group button{width:40px;height:40px}
+#map .maplibregl-ctrl-bottom-right .maplibregl-ctrl{margin:0 14px 14px 0}
+@media(max-width:700px){#map{height:450px}}
+#map .maplibregl-cooperative-gesture-screen{align-items:flex-end;padding:16px;background:none}
+#map .maplibregl-cooperative-gesture-screen div{padding:9px 16px;border-radius:999px;background:rgba(29,29,31,.82);font-size:.8125rem;font-weight:600}
+
+/* ---------- Footer ---------- */
+footer{padding:clamp(36px,3.6vw,48px) var(--side) 32px;background:var(--tint);font-size:.875rem;line-height:1.4}
+footer nav{display:grid;grid-template-columns:repeat(3,1fr);max-width:720px;margin:0 auto}
+footer h2{margin-bottom:6px;font-size:inherit;font-weight:600}
+footer a{text-decoration:none;transition:color .2s}
+footer li a{display:inline-block;padding:6px 10px;color:var(--soft)}
+footer .end{max-width:720px;margin:clamp(24px,2.6vw,32px) auto 0;padding-top:20px;border-top:1px solid #d2d2d7;color:var(--soft);font-size:.75rem}
+footer .social{display:flex;justify-content:center;gap:4px;margin-bottom:6px}
+footer .social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+footer .social svg{width:22px;height:22px;fill:var(--ink)}
+@media(max-width:560px){
+  footer nav{grid-template-columns:1fr 1fr;row-gap:24px}
+  footer nav div:first-child{grid-column:1/-1}
 }
 
 /* ---------- Request a trip (#request, not linked from any page) ---------- */
-.trip{max-width:520px;margin:0 auto;padding:28px 20px 56px}
-.trip .city{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
-.trip h1{margin:18px 0 22px;color:#0b0b0b;font-size:clamp(34px,9vw,48px);line-height:1.05;letter-spacing:-.02em}
-.trip .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.trip .pill{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border:0;border-radius:999px;background:#eee;color:#000;font:600 14px 'Sora',sans-serif;cursor:pointer;transition:background .15s}
-.trip .pill:hover{background:#e2e2e2}
-.trip .pill[aria-pressed="true"]{background:#000;color:#fff}
-.trip label{display:block;margin:16px 0 6px;color:#5e5e5e;font-size:12.5px;font-weight:600}
-.trip .places{position:relative;margin-top:6px}
-.trip .places::before{content:"";position:absolute;z-index:2;left:21.5px;top:42px;width:1.5px;height:38px;background:#000;pointer-events:none}
-.trip .row{position:relative;display:flex;align-items:center;margin-bottom:10px;border-radius:10px;background:#f3f3f3;transition:background .15s}
-.trip .row:focus-within{background:#e8e8e8;box-shadow:inset 0 0 0 2px #000}
-.trip input{flex:1;min-width:0;padding:15px 14px;border:0;outline:0;background:transparent;color:#000;font:500 15px 'Sora',sans-serif}
-.trip input[type="text"]{padding:18px 14px 18px 0;-webkit-appearance:none;appearance:none}
-.trip input::placeholder{color:#6b6b6b}
-.trip .mark{flex:0 0 44px;display:flex;justify-content:center}
-.trip .mark i{position:relative;display:block;width:16px;height:16px;background:#000}
-.trip .mark i::after{content:"";position:absolute;inset:5px;background:#fff}
-.trip .mark .start{width:18px;height:18px;border:4px solid #000;border-radius:50%;background:#fff}
-.trip .mark .start::after{inset:2px;border-radius:50%;background:#000}
-.trip .here{flex:0 0 auto;display:flex;padding:10px 14px;border:0;background:transparent;cursor:pointer}
-.trip .here:hover svg{transform:scale(1.1)}
-.trip .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.trip .two .row{margin-bottom:0}
-.trip .go{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;padding:16px 26px;border:0;border-radius:10px;background:#000;color:#fff;font:600 16px 'Sora',sans-serif;cursor:pointer;transition:opacity .15s}
-.trip .go:hover{opacity:.85}
+.trip{max-width:480px;margin:clamp(24px,2.6vw,36px) auto 0}
+.trip .pills{display:flex;gap:4px;margin-bottom:12px;padding:4px;border-radius:999px;background:var(--tint)}
+.trip .pill{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:0;border-radius:999px;background:none;font-size:.9375rem;font-weight:600;cursor:pointer}
+.trip .pill svg{width:18px;height:18px}
+.trip .pill[aria-pressed="true"]{background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.12)}
+.trip label{display:block;margin:16px 0 6px;color:var(--soft);font-size:.8125rem;font-weight:600}
+.trip .places{position:relative}
+.trip .places::before{content:"";position:absolute;z-index:1;left:21.25px;top:37px;width:1.5px;height:46px;background:var(--ink)}
+.trip .row{display:flex;align-items:center;margin-bottom:8px;border-radius:16px;background:var(--tint)}
+.trip .row:focus-within{box-shadow:inset 0 0 0 2px var(--ink)}
+.trip input{flex:1;min-width:0;min-height:56px;padding:0 16px;border:0;outline:0;background:none;color:var(--ink);font:400 1rem 'Sora',sans-serif;-webkit-appearance:none;appearance:none}
+.trip input::-webkit-date-and-time-value{text-align:left}
+.trip .mark+input{padding-left:0}
+.trip input::placeholder{color:var(--soft);opacity:1}
+.trip .mark{flex:0 0 44px;display:grid;place-items:center}
+.trip .mark i{display:block;width:14px;height:14px;border:4px solid var(--ink);background:#fff}
+.trip .mark .start{border-radius:50%}
+.trip .here{display:grid;place-items:center;width:52px;height:56px;border:0;background:none;cursor:pointer}
+.trip .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(156px,1fr));gap:0 8px}
+
+/* ---------- With a mouse ---------- */
+@media(hover:hover){
+  .button:hover{background:#ffd152}
+  .drop summary:hover,.drop .options a:hover,footer .social a:hover{background:var(--tint-2)}
+  .flip:hover .more{background:#dcdce1}
+  footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
+}
+@media(hover:none){#map .maplibregl-ctrl-group{display:none}}
+
+@media(prefers-reduced-motion:reduce){
+  main.moved>section.active,.drop .options,.icons,.school .car,.school .days div,.clock,.clock .minute,.globe{animation:none}
+  .school .days div{background:var(--brand);color:var(--ink)}
+  .clock{--time:120deg}
+  .clock .minute{transform:rotate(120deg)}
+}
 </style>
-<noscript><style>.page>section{display:block}</style></noscript>
+<noscript><style>main>section{display:block;padding-bottom:4rem}.flip .answer{position:static;opacity:1;visibility:visible}.more,#map{display:none}</style></noscript>
 </head>
 <body>
-<div class="site">
-<div class="page" role="main">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+  <symbol id="i-seat" viewBox="0 0 24 24"><path d="M4.6 5.2a2.3 2.3 0 0 1 4.5-1l2.1 8.3h5.6a2.5 2.5 0 0 1 2.5 2.5v2.5h-8.8a3.2 3.2 0 0 1-3.1-2.5z"/><path d="M10 21h9"/></symbol>
+</svg>
 
 <header>
-  <a class="logo" href="#home"><img src="assets/images/image01.png" width="300" height="300" alt="MK Ride"></a>
+  <a class="logo" href="#home" aria-label="MK Ride">
+    <svg viewBox="170 250 685 518" aria-hidden="true"><rect x="452" y="250" width="120" height="70" rx="30" fill="#2d2d3a"/><path d="M290 470C320 360 370 330 440 330H585C655 330 705 360 735 470Z" fill="#fdc52d"/><path d="M340 470C360 410 390 390 440 390H585C635 390 665 410 685 470Z" fill="#d0eefa"/><path d="M290 470H735C820 478 855 530 855 600V640Q855 680 805 680H220Q170 680 170 640V600C170 530 205 478 290 470Z" fill="#fdc52d"/><circle cx="330" cy="690" r="78" fill="#2d2d3a"/><circle cx="694" cy="690" r="78" fill="#2d2d3a"/></svg>
+  </a>
 </header>
 
 <!-- Each page is a <section>. mkride.co.uk/#contact shows contact-section, and so on.
      data-title goes in front of "MK Ride" in the browser tab. -->
+<main>
 
 <section id="home-section" class="active">
-  <p class="text">Free ride-share service</p>
-  <p class="text">Covering Milton Keynes</p>
-  <div><a class="book" href="#contact">Book</a></div>
+  <h1>Free <span class="keep">ride-share</span> service</h1>
+  <p class="lead">Covering Milton Keynes</p>
+  <a class="button" href="#contact">Book</a>
   <div id="map"></div>
-</section>
-
-<section id="request-section" data-title="request">
-  <div class="panel">
-    <div class="trip">
-      <div class="city">
-        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
-        <span>Milton Keynes, GB</span>
-      </div>
-      <h1>Request a trip</h1>
-      <div class="pills">
-        <button class="pill" aria-pressed="true">Taxi</button>
-        <button class="pill" aria-pressed="false">School run</button>
-      </div>
-      <div class="pills">
-        <button class="pill" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5v5.4l4 2.3-.8 1.3-4.7-2.7V7H13Z"/></svg>One-off</button>
-        <button class="pill" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.7 6.3A8 8 0 0 0 4 12H2l3.5 3.5L9 12H6a6 6 0 0 1 10.3-4.2L17.7 6.3ZM18.5 8.5 15 12h3a6 6 0 0 1-10.3 4.2l-1.4 1.5A8 8 0 0 0 20 12h2l-3.5-3.5Z"/></svg>Recurring</button>
-      </div>
-      <div class="places">
-        <div class="row">
-          <div class="mark"><i class="start"></i></div>
-          <input type="text" autocomplete="off" placeholder="Pick-up location" aria-label="Pick-up location">
-          <button class="here" type="button" title="Use my location" aria-label="Use my location"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8-8-2Z"/></svg></button>
-        </div>
-        <div class="row">
-          <div class="mark"><i></i></div>
-          <input type="text" autocomplete="off" placeholder="Drop-off location" aria-label="Drop-off location">
-        </div>
-      </div>
-      <label for="date">Date</label>
-      <div class="row"><input type="date" id="date"></div>
-      <div class="two">
-        <div>
-          <label for="time">Pick-up time</label>
-          <div class="row"><input type="time" id="time" value="08:00"></div>
-        </div>
-      </div>
-      <button class="go" type="button">See prices</button>
-    </div>
-  </div>
 </section>
 
 <section id="safety-section" data-title="Safety">
   <h1>Safety Policies</h1>
-  <div class="wide"><div class="cards">
-    <div class="card tip" tabindex="0">
-      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
-      <h3>Enhanced DBS-Checked drivers</h3><span class="hint">i</span>
-      <div class="answer">Every driver is vetted beforehand to meet our standards.</div>
+  <div class="cards">
+    <div class="card flip">
+      <svg class="icon"><use href="#i-shield"/></svg>
+      <h2>Enhanced <span class="keep">DBS-Checked</span> drivers</h2>
+      <button class="more" type="button" aria-expanded="false" aria-label="More about DBS checks"><svg><use href="#i-plus"/></svg></button>
+      <p class="answer"><span>Every driver is <b>vetted beforehand</b> to meet our standards.</span></p>
     </div>
-    <div class="card tip" tabindex="0">
-      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
-      <h3>Alerts at pickup and arrival</h3><span class="hint">i</span>
-      <div class="answer">Receive SMS notifications with journey progress.</div>
+    <div class="card flip">
+      <svg class="icon"><use href="#i-pin"/></svg>
+      <h2>Alerts at pickup and arrival</h2>
+      <button class="more" type="button" aria-expanded="false" aria-label="More about alerts"><svg><use href="#i-plus"/></svg></button>
+      <p class="answer"><span>Receive <b>SMS notifications</b> with journey progress.</span></p>
     </div>
-    <div class="card tip" tabindex="0">
-      <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
-      <h3>Easily recognise drivers</h3><span class="hint">i</span>
-      <div class="answer">Before every journey, you're sent your vetted driver's name and photos.</div>
+    <div class="card flip">
+      <svg class="icon"><use href="#i-person"/></svg>
+      <h2>Easily recognise drivers</h2>
+      <button class="more" type="button" aria-expanded="false" aria-label="More about recognising drivers"><svg><use href="#i-plus"/></svg></button>
+      <p class="answer"><span>Before every journey, you're sent your vetted <b>driver's name and photos.</b></span></p>
     </div>
-    <div class="card tip" tabindex="0">
-      <div class="icon"><svg viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></div>
-      <h3>Back seat only</h3><span class="hint">i</span>
-      <div class="answer">Passengers are expected to ride in the back seat of the vehicle.</div>
+    <div class="card flip">
+      <svg class="icon"><use href="#i-car"/></svg>
+      <h2>Back seat only</h2>
+      <button class="more" type="button" aria-expanded="false" aria-label="More about seating"><svg><use href="#i-plus"/></svg></button>
+      <p class="answer"><span>Passengers are expected to ride in the <b>back seat</b> of the vehicle.</span></p>
     </div>
-  </div></div>
-  <div class="wide"><div>
-    <details class="drop">
-      <summary>Report a concern<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <div class="options">
-        <a href="mailto:reports@mkride.co.uk?subject=Report%20a%20driver&amp;body=Driver%27s%20name%3A%20%0D%0ATrip%20date%20and%20time%3A%20%0D%0AWhat%20happened%3A%20">Report a driver</a>
-        <a href="mailto:reports@mkride.co.uk?subject=Report%20a%20rider&amp;body=Rider%27s%20name%3A%20%0D%0ATrip%20date%20and%20time%3A%20%0D%0AWhat%20happened%3A%20">Report a rider</a>
-      </div>
-    </details>
-  </div></div>
+  </div>
+  <a class="button" href="#contact">Book</a>
+  <details class="drop">
+    <summary>Report a concern<svg><use href="#i-down"/></svg></summary>
+    <div class="options">
+      <a href="mailto:reports@mkride.co.uk?subject=Report%20a%20driver&amp;body=Driver%27s%20name%3A%20%0D%0ATrip%20date%20and%20time%3A%20%0D%0AWhat%20happened%3A%20">Report a driver</a>
+      <a href="mailto:reports@mkride.co.uk?subject=Report%20a%20rider&amp;body=Rider%27s%20name%3A%20%0D%0ATrip%20date%20and%20time%3A%20%0D%0AWhat%20happened%3A%20">Report a rider</a>
+    </div>
+  </details>
 </section>
 
 <section id="school-run-section" data-title="Safety">
-  <div class="graphic school">
-    <div class="name"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>School run, sorted</div>
-    <div class="road"><div class="end from"></div><div class="end to"></div><div class="car"></div></div>
-    <div class="days"><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div></div>
+  <h1>School run, sorted</h1>
+  <div class="cards one">
+    <div class="card school">
+      <div class="road"><div class="end from"></div><div class="end to"></div><div class="car"></div></div>
+      <div class="days"><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div></div>
+    </div>
   </div>
-</section>
-
-<section id="what-does-mkride-do-section" data-title="What does MK Ride do?">
-  <h1>What is the aim of MK Ride?</h1>
-  <p class="text">Organise transport better for as many people as possible.</p>
-  <h1>What is the current situation?</h1>
-  <div class="text">
-    <p>Some parents struggle with a good solution for transport, while other parents drive their children to school. Many parents drive just their child to school. Which is not efficient.</p>
-    <p>Parents can save resources and the planet can be helped if people organise together to share journeys.</p>
-    <p>But until now there's not been a good, reliable, easy, safe solution for this.</p>
-  </div>
-  <h1>What impacts could MK Ride achieve?</h1>
-  <div class="text">
-    <p>For schools:<br>- Increase student attendance (for example, help parents who are currently unable to get students to school, such as it being while they're working, enabling them to get to school)</p>
-    <p>For parents<br>- Save time<br>- Save money<br>- Reduce stress</p>
-    <p>For students<br>- Increase safety</p>
-  </div>
-  <h1>How does MK Ride achieve this?</h1>
-  <div class="text">
-    <p>Organises children &amp; parents attending the same school, to ride-share</p>
-    <p>MK Ride increases safety by:<br>- Vetting drivers<br>- Arranging Enhanced DBS Checks for drivers</p>
-    <p>MK Ride increases reliability by:<br>- Managing reputation of drivers and passengers<br>- Managing accountability of drivers and passengers</p>
-  </div>
-  <h1>How can MK Ride do this sustainably? How can it be financially sustainable?</h1>
-  <div class="text">
-    <p>Labour sustainability:<br>Recruit volunteer drivers who are already driving a certain journey, to ride-share with others</p>
-    <p>Realistic financial costs:<br>Enhanced DBS Checks, Reimbursing driver expenses for extra fuel/journey to pick up other passengers, Insurance, Admin (marketing, organising people together, checking drivers' insurance, DBS, managing reputation, accountability of drivers and passengers)</p>
-    <p>How can it fund these costs:<br>Voluntary donations, Merch for ride-share journeys (like parkrun), Sponsorships, Ads, Selling other MK Group services, grants</p>
-    <p>(cannot charge for journeys, otherwise it counts as 'hire for reward' which requires regulation as taxi which 10x's the costs to levels people don't want to pay. So the only way to keep it cheap enough/free for people is to only finance with the above ways, to avoid regulation)</p>
-  </div>
+  <a class="button" href="#contact">Book</a>
 </section>
 
 <section id="parents-section" data-title="How it works">
   <h1>Impact on parents</h1>
-  <div class="graphic">
-    <div class="name"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12"/><path d="M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg>Save time</div>
-    <div class="clock">
-      <div class="tick"></div><div class="tick" style="transform:rotate(90deg)"></div><div class="tick" style="transform:rotate(180deg)"></div><div class="tick" style="transform:rotate(270deg)"></div>
-      <div class="hand hour"></div><div class="hand minute"></div><div class="centre"></div>
+  <div class="cards pair">
+    <div class="card flip graphic">
+      <h2>Save time</h2>
+      <div class="art"><div class="clock"><i class="tick"></i><i class="tick" style="transform:rotate(90deg)"></i><i class="tick" style="transform:rotate(180deg)"></i><i class="tick" style="transform:rotate(270deg)"></i><i class="hand hour"></i><i class="hand minute"></i><i class="centre"></i></div></div>
+      <button class="more" type="button" aria-expanded="false" aria-label="More about saving time"><svg><use href="#i-plus"/></svg></button>
+      <p class="answer"><span>Two school runs a day add up. We handle <b class="keep">drop-off and pick-up</b>, so you get that time back for <b>work, family or yourself.</b></span></p>
     </div>
-    <input type="checkbox" id="more-time" aria-label="More about saving time">
-    <div class="info"><p>Two school runs a day add up. We handle <b>drop-off and pick-up</b>, so you get that time back for <b>work, family or yourself.</b></p></div>
-    <label for="more-time"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></label>
+    <div class="card flip graphic">
+      <h2>Reduce stress</h2>
+      <svg class="art scribble" viewBox="0 30 240 100"><path d="M20.0 85.0 C50.9 43.6 7.4 85.6 34.3 71.6 C74.9 80.1 35.5 110.9 48.6 58.5 C17.1 97.9 41.3 57.3 62.9 96.5 C37.0 75.4 97.7 17.4 77.1 52.5 C88.4 67.8 76.5 93.0 91.4 87.7 C61.2 39.3 77.4 94.6 105.7 74.8 C104.7 54.3 122.1 46.3 120.0 51.4 C108.7 83.8 145.4 57.4 134.3 85.6 C145.0 88.3 173.8 75.1 148.6 49.8 C136.4 102.7 127.5 71.0 162.9 80.0 C188.2 41.7 171.5 1.6 177.1 52.3 C195.4 81.4 192.5 95.2 191.4 53.9 C181.3 75.4 208.5 88.1 205.7 79.3 C207.0 116.7 250.8 82.2 220.0 85.0" fill="none" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="d" dur="7s" repeatCount="indefinite" keyTimes="0;0.2;0.5;0.85;1" calcMode="spline" keySplines="0 0 1 1;.45 0 .25 1;0 0 1 1;.45 0 .25 1" values="M20.0 85.0 C50.9 43.6 7.4 85.6 34.3 71.6 C74.9 80.1 35.5 110.9 48.6 58.5 C17.1 97.9 41.3 57.3 62.9 96.5 C37.0 75.4 97.7 17.4 77.1 52.5 C88.4 67.8 76.5 93.0 91.4 87.7 C61.2 39.3 77.4 94.6 105.7 74.8 C104.7 54.3 122.1 46.3 120.0 51.4 C108.7 83.8 145.4 57.4 134.3 85.6 C145.0 88.3 173.8 75.1 148.6 49.8 C136.4 102.7 127.5 71.0 162.9 80.0 C188.2 41.7 171.5 1.6 177.1 52.3 C195.4 81.4 192.5 95.2 191.4 53.9 C181.3 75.4 208.5 88.1 205.7 79.3 C207.0 116.7 250.8 82.2 220.0 85.0;M20.0 85.0 C50.9 43.6 7.4 85.6 34.3 71.6 C74.9 80.1 35.5 110.9 48.6 58.5 C17.1 97.9 41.3 57.3 62.9 96.5 C37.0 75.4 97.7 17.4 77.1 52.5 C88.4 67.8 76.5 93.0 91.4 87.7 C61.2 39.3 77.4 94.6 105.7 74.8 C104.7 54.3 122.1 46.3 120.0 51.4 C108.7 83.8 145.4 57.4 134.3 85.6 C145.0 88.3 173.8 75.1 148.6 49.8 C136.4 102.7 127.5 71.0 162.9 80.0 C188.2 41.7 171.5 1.6 177.1 52.3 C195.4 81.4 192.5 95.2 191.4 53.9 C181.3 75.4 208.5 88.1 205.7 79.3 C207.0 116.7 250.8 82.2 220.0 85.0;M20.0 85.0 C24.8 87.7 29.5 90.4 34.3 92.0 C39.0 93.7 43.8 94.4 48.6 93.8 C53.3 93.2 58.1 91.3 62.9 88.9 C67.6 86.5 72.4 83.5 77.1 81.1 C81.9 78.7 86.7 76.8 91.4 76.2 C96.2 75.6 101.0 76.3 105.7 78.0 C110.5 79.6 115.2 82.3 120.0 85.0 C124.8 87.7 129.5 90.4 134.3 92.0 C139.0 93.7 143.8 94.4 148.6 93.8 C153.3 93.2 158.1 91.3 162.9 88.9 C167.6 86.5 172.4 83.5 177.1 81.1 C181.9 78.7 186.7 76.8 191.4 76.2 C196.2 75.6 201.0 76.3 205.7 78.0 C210.5 79.6 215.2 82.3 220.0 85.0;M20.0 85.0 C24.8 87.7 29.5 90.4 34.3 92.0 C39.0 93.7 43.8 94.4 48.6 93.8 C53.3 93.2 58.1 91.3 62.9 88.9 C67.6 86.5 72.4 83.5 77.1 81.1 C81.9 78.7 86.7 76.8 91.4 76.2 C96.2 75.6 101.0 76.3 105.7 78.0 C110.5 79.6 115.2 82.3 120.0 85.0 C124.8 87.7 129.5 90.4 134.3 92.0 C139.0 93.7 143.8 94.4 148.6 93.8 C153.3 93.2 158.1 91.3 162.9 88.9 C167.6 86.5 172.4 83.5 177.1 81.1 C181.9 78.7 186.7 76.8 191.4 76.2 C196.2 75.6 201.0 76.3 205.7 78.0 C210.5 79.6 215.2 82.3 220.0 85.0;M20.0 85.0 C50.9 43.6 7.4 85.6 34.3 71.6 C74.9 80.1 35.5 110.9 48.6 58.5 C17.1 97.9 41.3 57.3 62.9 96.5 C37.0 75.4 97.7 17.4 77.1 52.5 C88.4 67.8 76.5 93.0 91.4 87.7 C61.2 39.3 77.4 94.6 105.7 74.8 C104.7 54.3 122.1 46.3 120.0 51.4 C108.7 83.8 145.4 57.4 134.3 85.6 C145.0 88.3 173.8 75.1 148.6 49.8 C136.4 102.7 127.5 71.0 162.9 80.0 C188.2 41.7 171.5 1.6 177.1 52.3 C195.4 81.4 192.5 95.2 191.4 53.9 C181.3 75.4 208.5 88.1 205.7 79.3 C207.0 116.7 250.8 82.2 220.0 85.0"/><animate attributeName="stroke" dur="7s" repeatCount="indefinite" keyTimes="0;0.2;0.5;0.85;1" values="#1d1d1f;#1d1d1f;#fdc52d;#fdc52d;#1d1d1f"/></path></svg>
+      <button class="more" type="button" aria-expanded="false" aria-label="More about less stress"><svg><use href="#i-plus"/></svg></button>
+      <p class="answer"><span>No rushing out the door, <b>no traffic, parking or waiting</b> at the gates, and no worrying about <b>buses, bikes or walking routes.</b> Just a safe, reliable ride.</span></p>
+    </div>
   </div>
-  <div class="graphic stress">
-    <div class="name"><svg viewBox="0 0 24 24"><path d="M3 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/></svg>Reduce stress</div>
-    <svg class="scribble" viewBox="0 0 240 170"><path d="M20.0 85.0 C50.9 43.6 7.4 85.6 34.3 71.6 C74.9 80.1 35.5 110.9 48.6 58.5 C17.1 97.9 41.3 57.3 62.9 96.5 C37.0 75.4 97.7 17.4 77.1 52.5 C88.4 67.8 76.5 93.0 91.4 87.7 C61.2 39.3 77.4 94.6 105.7 74.8 C104.7 54.3 122.1 46.3 120.0 51.4 C108.7 83.8 145.4 57.4 134.3 85.6 C145.0 88.3 173.8 75.1 148.6 49.8 C136.4 102.7 127.5 71.0 162.9 80.0 C188.2 41.7 171.5 1.6 177.1 52.3 C195.4 81.4 192.5 95.2 191.4 53.9 C181.3 75.4 208.5 88.1 205.7 79.3 C207.0 116.7 250.8 82.2 220.0 85.0" fill="none" stroke="#0b0b0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="d" dur="7s" repeatCount="indefinite" keyTimes="0;0.2;0.5;0.85;1" calcMode="spline" keySplines="0 0 1 1;.45 0 .25 1;0 0 1 1;.45 0 .25 1" values="M20.0 85.0 C50.9 43.6 7.4 85.6 34.3 71.6 C74.9 80.1 35.5 110.9 48.6 58.5 C17.1 97.9 41.3 57.3 62.9 96.5 C37.0 75.4 97.7 17.4 77.1 52.5 C88.4 67.8 76.5 93.0 91.4 87.7 C61.2 39.3 77.4 94.6 105.7 74.8 C104.7 54.3 122.1 46.3 120.0 51.4 C108.7 83.8 145.4 57.4 134.3 85.6 C145.0 88.3 173.8 75.1 148.6 49.8 C136.4 102.7 127.5 71.0 162.9 80.0 C188.2 41.7 171.5 1.6 177.1 52.3 C195.4 81.4 192.5 95.2 191.4 53.9 C181.3 75.4 208.5 88.1 205.7 79.3 C207.0 116.7 250.8 82.2 220.0 85.0;M20.0 85.0 C50.9 43.6 7.4 85.6 34.3 71.6 C74.9 80.1 35.5 110.9 48.6 58.5 C17.1 97.9 41.3 57.3 62.9 96.5 C37.0 75.4 97.7 17.4 77.1 52.5 C88.4 67.8 76.5 93.0 91.4 87.7 C61.2 39.3 77.4 94.6 105.7 74.8 C104.7 54.3 122.1 46.3 120.0 51.4 C108.7 83.8 145.4 57.4 134.3 85.6 C145.0 88.3 173.8 75.1 148.6 49.8 C136.4 102.7 127.5 71.0 162.9 80.0 C188.2 41.7 171.5 1.6 177.1 52.3 C195.4 81.4 192.5 95.2 191.4 53.9 C181.3 75.4 208.5 88.1 205.7 79.3 C207.0 116.7 250.8 82.2 220.0 85.0;M20.0 85.0 C24.8 87.7 29.5 90.4 34.3 92.0 C39.0 93.7 43.8 94.4 48.6 93.8 C53.3 93.2 58.1 91.3 62.9 88.9 C67.6 86.5 72.4 83.5 77.1 81.1 C81.9 78.7 86.7 76.8 91.4 76.2 C96.2 75.6 101.0 76.3 105.7 78.0 C110.5 79.6 115.2 82.3 120.0 85.0 C124.8 87.7 129.5 90.4 134.3 92.0 C139.0 93.7 143.8 94.4 148.6 93.8 C153.3 93.2 158.1 91.3 162.9 88.9 C167.6 86.5 172.4 83.5 177.1 81.1 C181.9 78.7 186.7 76.8 191.4 76.2 C196.2 75.6 201.0 76.3 205.7 78.0 C210.5 79.6 215.2 82.3 220.0 85.0;M20.0 85.0 C24.8 87.7 29.5 90.4 34.3 92.0 C39.0 93.7 43.8 94.4 48.6 93.8 C53.3 93.2 58.1 91.3 62.9 88.9 C67.6 86.5 72.4 83.5 77.1 81.1 C81.9 78.7 86.7 76.8 91.4 76.2 C96.2 75.6 101.0 76.3 105.7 78.0 C110.5 79.6 115.2 82.3 120.0 85.0 C124.8 87.7 129.5 90.4 134.3 92.0 C139.0 93.7 143.8 94.4 148.6 93.8 C153.3 93.2 158.1 91.3 162.9 88.9 C167.6 86.5 172.4 83.5 177.1 81.1 C181.9 78.7 186.7 76.8 191.4 76.2 C196.2 75.6 201.0 76.3 205.7 78.0 C210.5 79.6 215.2 82.3 220.0 85.0;M20.0 85.0 C50.9 43.6 7.4 85.6 34.3 71.6 C74.9 80.1 35.5 110.9 48.6 58.5 C17.1 97.9 41.3 57.3 62.9 96.5 C37.0 75.4 97.7 17.4 77.1 52.5 C88.4 67.8 76.5 93.0 91.4 87.7 C61.2 39.3 77.4 94.6 105.7 74.8 C104.7 54.3 122.1 46.3 120.0 51.4 C108.7 83.8 145.4 57.4 134.3 85.6 C145.0 88.3 173.8 75.1 148.6 49.8 C136.4 102.7 127.5 71.0 162.9 80.0 C188.2 41.7 171.5 1.6 177.1 52.3 C195.4 81.4 192.5 95.2 191.4 53.9 C181.3 75.4 208.5 88.1 205.7 79.3 C207.0 116.7 250.8 82.2 220.0 85.0"/><animate attributeName="stroke" dur="7s" repeatCount="indefinite" keyTimes="0;0.2;0.5;0.85;1" values="#0b0b0b;#0b0b0b;#fdc52d;#fdc52d;#0b0b0b"/></path></svg>
-    <input type="checkbox" id="more-stress" aria-label="More about less stress">
-    <div class="info"><p>No rushing out the door, <b>no traffic, parking or waiting</b> at the gates, and no worrying about <b>buses, bikes or walking routes.</b> Just a safe, reliable ride.</p></div>
-    <label for="more-stress"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></label>
-  </div>
+  <a class="button" href="#contact">Book</a>
 </section>
 
 <section id="environment-section" data-title="How it works">
   <h1>Environmental impact</h1>
-  <div class="graphic planet">
-    <div class="name"><svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-6 7-9 16-9 0 9-3 16-9 16z"/><path d="M4 21c3-6 7-9 11-11"/></svg>Better for the planet</div>
-    <div class="globe"></div>
-    <input type="checkbox" id="more-planet" aria-label="More about the planet">
-    <div class="info"><p>Ride-sharing means <b>fewer cars on the road.</b> Children from the same school share one ride, instead of every family making its own trip. That means <b>less traffic and pollution</b> at the school gates, and <b>lower emissions</b>.</p></div>
-    <label for="more-planet"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></label>
+  <div class="cards one">
+    <div class="card flip graphic">
+      <h2>Better for the planet</h2>
+      <div class="art"><div class="globe"></div></div>
+      <button class="more" type="button" aria-expanded="false" aria-label="More about the planet"><svg><use href="#i-plus"/></svg></button>
+      <p class="answer"><span>Ride-sharing means <b>fewer cars on the road.</b> Children from the same school share one ride, instead of every family making its own trip. That means <b>less traffic and pollution</b> at the school gates, and <b>lower emissions</b>.</span></p>
+    </div>
   </div>
+  <a class="button" href="#contact">Book</a>
 </section>
 
 <section id="pickup-section" data-title="Safety">
   <h1>Ride Policies</h1>
-  <div class="text">
-    <p>Notifications</p>
-    <p>Our driver will notify you via SMS before and once they've arrived</p>
-    <p>Waiting<br>Our driver will wait for the rider for up to 5 mins beyond the pickup time before departing</p>
-    <p>Bookings<br>Bookings &amp; cancellations must be made at least 24hrs in advance</p>
+  <div class="cards three">
+    <div class="card"><h2>Notifications</h2><p>Our driver will notify you via SMS before and once they've arrived</p></div>
+    <div class="card"><h2>Waiting</h2><p>Our driver will wait for the rider for up to 5 mins beyond the pickup time before departing</p></div>
+    <div class="card"><h2>Bookings</h2><p>Bookings &amp; cancellations must be made at least 24hrs in advance</p></div>
   </div>
+  <a class="button" href="#contact">Book</a>
 </section>
 
 <section id="pricing-section" data-title="Legal">
   <h1>Pricing</h1>
-  <div class="text">
-    <p>MK Ride rides are entirely free.</p>
-    <p>There is no expectation of any</p>
-  </div>
+  <p class="lead">MK Ride rides are entirely free.</p>
+  <a class="button" href="#contact">Book</a>
 </section>
 
 <section id="pricing-more-info-section" data-title="Pricing - More info">
   <h1>Pricing</h1>
+  <p class="lead">MK Ride rides are entirely free.</p>
   <div class="text">
-    <p>MK Ride rides are entirely free.</p>
     <p>From January 1st, 2027, it will be possible to donate, purchase merchandise, and view relevant ads, to help the service remain free.</p>
-    <p>There are no other costs. MK Ride is non-commercial, it does not aim to achieve profit. Learn more</p>
+    <p>There are no other costs. MK Ride is non-commercial, it does not aim to achieve profit. <a href="#about">Learn more</a></p>
   </div>
+  <a class="button" href="#contact">Book</a>
 </section>
 
 <section id="about-section" data-title="Legal">
   <h1>About</h1>
+  <p class="lead">MK Ride is a free service provided by <a href="https://mkchess.co.uk">MK Chess</a> (MK Chess Ltd).</p>
   <div class="text">
-    <p>MK Ride is a free service provided by <a href="https://mkchess.co.uk">MK Chess</a> (MK Chess Ltd).</p>
     <p>It is non-commercial, run by volunteers with the aim of providing freedom to go to school.</p>
-    <p>MK Ride organises students and parent drivers, attending the same school, to ride-share in a simple, safe, and reliable way.</p>
+    <p>MK Ride organises students and parent drivers, attending the same school, to <span class="keep">ride-share</span> in a simple, safe, and reliable way.</p>
   </div>
+  <a class="button" href="#contact">Book</a>
 </section>
 
 <section id="opening-hours-section" data-title="Contact">
   <h1>Opening Hours</h1>
-  <p class="text">We organise journeys anytime between 7am-7pm, 7 days a week</p>
+  <p class="lead">We organise journeys anytime between <span class="keep">7am-7pm</span>, 7 days a week</p>
+  <a class="button" href="#contact">Book</a>
 </section>
 
 <section id="contact-section" data-title="Contact">
   <h1>Contact</h1>
-  <p class="text">Email bookings@mkride.co.uk</p>
+  <a class="button" href="mailto:bookings@mkride.co.uk?subject=Book%20a%20ride&amp;body=Pickup%20date%20and%20time%3A%20%0D%0APickup%20address%3A%20%0D%0ADestination%20address%3A%20%0D%0AOne-off%20or%20repeating%3A%20">Email bookings@mkride.co.uk</a>
   <details class="drop">
-    <summary>Helpful info<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
-    <div class="cards">
-      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Pickup time</h3></div>
-      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg></div><h3>Pickup address</h3></div>
-      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div><h3>Destination address</h3></div>
-      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></div><h3>One-off or repeating</h3></div>
-    </div>
+    <summary>Helpful info<svg><use href="#i-down"/></svg></summary>
+    <ul class="icons">
+      <li><svg class="icon"><use href="#i-clock"/></svg>Pickup time</li>
+      <li><svg class="icon"><use href="#i-house"/></svg>Pickup address</li>
+      <li><svg class="icon"><use href="#i-pin"/></svg>Destination address</li>
+      <li><svg class="icon"><use href="#i-repeat"/></svg><span class="keep">One-off</span> or repeating</li>
+    </ul>
   </details>
 </section>
 
 <section id="drive-section" data-title="Drive">
   <h1>Drive</h1>
-  <p class="text">Email bookings@mkride.co.uk</p>
+  <a class="button" href="mailto:bookings@mkride.co.uk?subject=Drive%20for%20MK%20Ride&amp;body=Departure%20date%20and%20time%3A%20%0D%0ADeparture%20address%3A%20%0D%0ADestination%20address%3A%20%0D%0AOne-off%20or%20repeating%3A%20%0D%0ASpare%20back%20seats%3A%20%0D%0ADo%20you%20have%20an%20Enhanced%20DBS-Check%3F%20">Email bookings@mkride.co.uk</a>
   <details class="drop">
-    <summary>Helpful info<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
-    <div class="cards">
-      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Departure time</h3></div>
-      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg></div><h3>Departure address</h3></div>
-      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div><h3>Destination address</h3></div>
-      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></div><h3>One-off or repeating</h3></div>
-      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4.6 5.2a2.3 2.3 0 0 1 4.5-1l2.1 8.3h5.6a2.5 2.5 0 0 1 2.5 2.5v2.5h-8.8a3.2 3.2 0 0 1-3.1-2.5z"/><path d="M10 21h9"/></svg></div><h3>Spare back seats</h3></div>
-      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Do you have an Enhanced DBS-Check?</h3></div>
-    </div>
+    <summary>Helpful info<svg><use href="#i-down"/></svg></summary>
+    <ul class="icons six">
+      <li><svg class="icon"><use href="#i-clock"/></svg>Departure time</li>
+      <li><svg class="icon"><use href="#i-house"/></svg>Departure address</li>
+      <li><svg class="icon"><use href="#i-pin"/></svg>Destination address</li>
+      <li><svg class="icon"><use href="#i-repeat"/></svg><span class="keep">One-off</span> or repeating</li>
+      <li><svg class="icon"><use href="#i-seat"/></svg>Spare back seats</li>
+      <li><svg class="icon"><use href="#i-shield"/></svg>Do you have an Enhanced <span class="keep">DBS-Check?</span></li>
+    </ul>
   </details>
 </section>
 
+<section id="what-does-mkride-do-section" data-title="What does MK Ride do?">
+  <h1>What is the aim of MK&nbsp;Ride?</h1>
+  <p class="lead">Organise transport better for as many people as possible.</p>
+
+  <h2 class="next">What is the current situation?</h2>
+  <div class="text">
+    <p>Some parents struggle with a good solution for transport, while other parents drive their children to school. Many parents drive just their child to school. Which is not efficient.</p>
+    <p>Parents can save resources and the planet can be helped if people organise together to share journeys.</p>
+    <p>But until now there's not been a good, reliable, easy, safe solution for this.</p>
+  </div>
+
+  <h2 class="next">What impacts could MK&nbsp;Ride achieve?</h2>
+  <div class="cards three">
+    <div class="card"><h3>For schools</h3><p>Increase student attendance (for example, help parents who are currently unable to get students to school, such as it being while they're working, enabling them to get to school)</p></div>
+    <div class="card"><h3>For parents</h3><ul><li>Save time</li><li>Save money</li><li>Reduce stress</li></ul></div>
+    <div class="card"><h3>For students</h3><p>Increase safety</p></div>
+  </div>
+
+  <h2 class="next">How does MK&nbsp;Ride achieve this?</h2>
+  <p class="text">Organises children &amp; parents attending the same school, to <span class="keep">ride-share</span></p>
+  <div class="cards pair">
+    <div class="card"><h3>MK Ride increases safety by</h3><ul><li>Vetting drivers</li><li>Arranging Enhanced DBS Checks for drivers</li></ul></div>
+    <div class="card"><h3>MK Ride increases reliability by</h3><ul><li>Managing reputation of drivers and passengers</li><li>Managing accountability of drivers and passengers</li></ul></div>
+  </div>
+
+  <h2 class="next">How can MK&nbsp;Ride do this sustainably? How can it be financially sustainable?</h2>
+  <div class="cards three">
+    <div class="card"><h3>Labour sustainability</h3><p>Recruit volunteer drivers who are already driving a certain journey, to ride-share with others</p></div>
+    <div class="card"><h3>Realistic financial costs</h3><p>Enhanced DBS Checks, Reimbursing driver expenses for extra fuel/journey to pick up other passengers, Insurance, Admin (marketing, organising people together, checking drivers' insurance, DBS, managing reputation, accountability of drivers and passengers)</p></div>
+    <div class="card"><h3>How can it fund these costs</h3><p>Voluntary donations, Merch for ride-share journeys (like parkrun), Sponsorships, Ads, Selling other MK Group services, grants</p></div>
+  </div>
+  <p class="text long">(cannot charge for journeys, otherwise it counts as 'hire for reward' which requires regulation as taxi which 10x's the costs to levels people don't want to pay. So the only way to keep it cheap enough/free for people is to only finance with the above ways, to avoid regulation)</p>
+</section>
+
+<section id="request-section" data-title="request">
+  <h1>Request a trip</h1>
+  <p class="lead">Milton Keynes, GB</p>
+  <div class="trip">
+    <div class="pills">
+      <button class="pill" type="button" aria-pressed="true">Taxi</button>
+      <button class="pill" type="button" aria-pressed="false">School run</button>
+    </div>
+    <div class="pills">
+      <button class="pill" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5v5.4l4 2.3-.8 1.3-4.7-2.7V7H13Z"/></svg>One-off</button>
+      <button class="pill" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.7 6.3A8 8 0 0 0 4 12H2l3.5 3.5L9 12H6a6 6 0 0 1 10.3-4.2L17.7 6.3ZM18.5 8.5 15 12h3a6 6 0 0 1-10.3 4.2l-1.4 1.5A8 8 0 0 0 20 12h2l-3.5-3.5Z"/></svg>Recurring</button>
+    </div>
+    <div class="places">
+      <div class="row">
+        <div class="mark"><i class="start"></i></div>
+        <input type="text" autocomplete="off" placeholder="Pick-up location" aria-label="Pick-up location">
+        <button class="here" type="button" title="Use my location" aria-label="Use my location"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8-8-2Z"/></svg></button>
+      </div>
+      <div class="row">
+        <div class="mark"><i></i></div>
+        <input type="text" autocomplete="off" placeholder="Drop-off location" aria-label="Drop-off location">
+      </div>
+    </div>
+    <div class="two">
+      <div><label for="date">Date</label><div class="row"><input type="date" id="date"></div></div>
+      <div><label for="time">Pick-up time</label><div class="row"><input type="time" id="time" value="08:00"></div></div>
+    </div>
+    <button class="button" type="button">See prices</button>
+  </div>
+</section>
+
+</main>
+
 <footer>
-  <div class="panel">
-    <div class="links">
+  <nav aria-label="Pages">
+    <div>
       <h2>Learn more</h2>
       <ul>
         <li><a href="#safety">Safety</a></li>
@@ -453,32 +475,29 @@ footer .social svg{display:block;width:100%;height:100%;fill:#000}
         <li><a href="#about">About MK Ride</a></li>
       </ul>
     </div>
-    <div class="links">
+    <div>
       <h2>Get involved</h2>
       <ul>
         <li><a href="#contact">Ride</a></li>
         <li><a href="#drive">Drive</a></li>
       </ul>
     </div>
-    <div class="links">
+    <div>
       <h2>Solutions</h2>
       <ul>
         <li><a href="#contact">School run</a></li>
         <li><a href="#contact">Commute</a></li>
       </ul>
     </div>
-  </div>
-  <div class="panel">
-    <div class="owner"><a href="https://mkchess.co.uk/">© 2026 MK Chess Ltd.</a></div>
+  </nav>
+  <div class="end">
     <div class="social">
       <a href="https://www.facebook.com/mkride.co.uk" aria-label="Facebook"><svg viewBox="0 0 40 40"><path d="M38,20.1c0-9.9-8.1-18-18-18S2,10.1,2,20.1s5.8,15.5,13.7,17.5v-12h-3.7v-5.5h3.7v-2.4c0-6.1,2.8-9,8.8-9s3.1.2,3.9.4v5c-.4,0-1.2,0-2.1,0-3,0-4.1,1.1-4.1,4v1.9h5.9l-1,5.5h-4.9v12.4c8.9-1.1,15.8-8.7,15.8-17.9Z"/></svg></a>
       <a href="https://www.linkedin.com/company/mkride" aria-label="LinkedIn"><svg viewBox="0 0 40 40"><path d="M12.1,13.8v19.1H5.7V13.8C5.7,13.8,12.1,13.8,12.1,13.8z M12.5,7.9c0,0.9-0.3,1.7-1,2.4c-0.7,0.6-1.5,0.9-2.6,0.9h0 c-1.1,0-1.9-0.3-2.5-0.9c-0.6-0.6-1-1.4-1-2.4c0-1,0.3-1.7,1-2.4S7.9,4.6,9,4.6s1.9,0.3,2.6,0.9S12.5,6.9,12.5,7.9z M35,22v11h-6.4 V22.7c0-1.4-0.3-2.4-0.8-3.2c-0.5-0.8-1.3-1.1-2.4-1.1c-0.8,0-1.5,0.2-2,0.7c-0.5,0.4-1,1-1.2,1.7c-0.1,0.4-0.2,0.9-0.2,1.6v10.7 h-6.4c0-5.1,0-9.3,0-12.5s0-5.1,0-5.7l0-0.9H22v2.8h0c0.3-0.4,0.5-0.8,0.8-1.1c0.3-0.3,0.6-0.6,1.1-1c0.5-0.4,1-0.6,1.7-0.8 c0.7-0.2,1.4-0.3,2.2-0.3c2.2,0,4,0.7,5.3,2.2C34.4,17,35,19.1,35,22L35,22z"/></svg></a>
     </div>
+    <a href="https://mkchess.co.uk/">© 2026 MK Chess Ltd.</a>
   </div>
 </footer>
-
-</div>
-</div>
 
 <script>
 (function () {
@@ -513,6 +532,7 @@ footer .social svg{display:block;width:100%;height:100%;fill:#000}
     if (section === current) return toTop();
     if (location.hash === '#home') history.replaceState(null, '', '#');
     if (document.activeElement) document.activeElement.blur();
+    section.parentNode.classList.add('moved');
     show(section);
     scrollTo(0, 0);
   });
@@ -524,6 +544,13 @@ footer .social svg{display:block;width:100%;height:100%;fill:#000}
       event.preventDefault();
       toTop();
     }
+  });
+
+  // Cards with a + show more when tapped anywhere
+  document.querySelectorAll('.flip').forEach(function (card) {
+    card.addEventListener('click', function () {
+      card.querySelector('.more').setAttribute('aria-expanded', card.classList.toggle('open'));
+    });
   });
 
   /* ---------- Coverage map on the home page (MapLibre + OpenFreeMap, no key needed) ---------- */
@@ -572,28 +599,39 @@ footer .social svg{display:block;width:100%;height:100%;fill:#000}
       container: 'map',
       style: 'https://tiles.openfreemap.org/styles/positron',
       bounds: [[-0.887, 51.97], [-0.592, 52.196]],
-      fitBoundsOptions: { padding: 20 },
+      fitBoundsOptions: { padding: 24 },
       scrollZoom: false,
+      cooperativeGestures: true, // on a phone, one finger scrolls the page and two move the map
       attributionControl: false,
       minZoom: 8
     });
     map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
-    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
 
-    map.on('load', function () {
+    // The map credit starts folded into its "i" button
+    map.once('load', function () {
       var credit = document.querySelector('#map .maplibregl-ctrl-attrib');
-      var text = credit && credit.querySelector('.maplibregl-ctrl-attrib-inner');
       if (credit) credit.classList.remove('maplibregl-compact-show');
-      if (text) text.innerHTML = '© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>';
+    });
 
+    map.once('style.load', function () {
       function area(rings) {
-        return { type: 'geojson', data: { type: 'Feature', geometry: { type: 'Polygon', coordinates: rings } } };
+        return { type: 'Feature', geometry: { type: 'Polygon', coordinates: rings } };
       }
-      map.addSource('outside', area([[[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]], boundary]));
-      map.addSource('mk', area([boundary]));
-      map.addLayer({ id: 'outside', type: 'fill', source: 'outside', paint: { 'fill-color': '#0b0b0b', 'fill-opacity': 0.3 } });
-      map.addLayer({ id: 'mk-fill', type: 'fill', source: 'mk', paint: { 'fill-color': '#fdc52d', 'fill-opacity': 0.12 } });
-      map.addLayer({ id: 'mk-line', type: 'line', source: 'mk', paint: { 'line-color': '#0b0b0b', 'line-width': 2.5 } });
+      var mk = area([boundary]);
+      var world = area([[[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]], boundary]);
+
+      // Milton Keynes goes under the roads, the fade over everything outside goes under the place names
+      var labels = map.getStyle().layers.filter(function (layer) { return layer.type === 'symbol'; });
+      map.addSource('mk', { type: 'geojson', data: mk });
+      map.addSource('outside', { type: 'geojson', data: world });
+      map.addLayer({ id: 'mk-fill', type: 'fill', source: 'mk', paint: { 'fill-color': '#ffefc0', 'fill-opacity': 0.85 } }, 'waterway');
+      map.addLayer({ id: 'outside', type: 'fill', source: 'outside', paint: { 'fill-color': '#f5f5f7', 'fill-opacity': 0.72 } }, labels[0].id);
+      map.addLayer({ id: 'mk-line', type: 'line', source: 'mk', paint: { 'line-color': '#1d1d1f', 'line-width': 2 } }, labels[0].id);
+      labels.forEach(function (layer) {
+        map.setPaintProperty(layer.id, 'text-opacity', ['case', ['within', mk], 1, 0.45]);
+        map.setPaintProperty(layer.id, 'icon-opacity', ['case', ['within', mk], 1, 0.45]);
+      });
     });
 
     var pin = document.createElement('div');
