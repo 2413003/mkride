@@ -148,7 +148,8 @@ h1{font-size:clamp(2.25rem,1.1rem + 4.9vw,5rem);font-weight:600;line-height:1.1;
 @keyframes turn{to{background-position:10em 0}}
 
 /* ---------- Coverage map ---------- */
-#map{width:100%;max-width:1200px;height:clamp(450px,66vh,660px);margin:clamp(36px,4.4vw,60px) auto 0;border-radius:var(--round);overflow:hidden;background:var(--tint);font:inherit}
+.covering{margin-top:clamp(40px,4.8vw,68px);font-size:clamp(1.375rem,1.15rem + .9vw,2rem);font-weight:600;line-height:1.25;letter-spacing:-.02em}
+#map{width:100%;max-width:1200px;height:clamp(450px,66vh,660px);margin:clamp(16px,1.8vw,26px) auto 0;border-radius:var(--round);overflow:hidden;background:var(--tint);font:inherit}
 #map .pin{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.18);will-change:transform}
 #map .car{width:38px;height:30px;background:var(--car) center/contain no-repeat;transition:transform .35s ease;transform:scaleX(var(--flip,1))}
 #map .maplibregl-ctrl-group{overflow:hidden;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.14)}
@@ -173,26 +174,45 @@ footer .social svg{width:22px;height:22px;fill:var(--ink)}
   footer nav div:first-child{grid-column:1/-1}
 }
 
-/* ---------- Request a trip (#request, not linked from any page) ---------- */
-.trip{max-width:480px;margin:clamp(24px,2.6vw,36px) auto 0}
-.trip .pills{display:flex;gap:4px;margin-bottom:12px;padding:4px;border-radius:999px;background:var(--tint)}
-.trip .pill{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:0;border-radius:999px;background:none;font-size:.9375rem;font-weight:600;cursor:pointer}
-.trip .pill svg{width:18px;height:18px}
-.trip .pill[aria-pressed="true"]{background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.12)}
-.trip label{display:block;margin:16px 0 6px;color:var(--soft);font-size:.8125rem;font-weight:600}
-.trip .places{position:relative}
-.trip .places::before{content:"";position:absolute;z-index:1;left:21.25px;top:37px;width:1.5px;height:46px;background:var(--ink)}
-.trip .row{display:flex;align-items:center;margin-bottom:8px;border-radius:16px;background:var(--tint)}
-.trip .row:focus-within{box-shadow:inset 0 0 0 2px var(--ink)}
-.trip input{flex:1;min-width:0;min-height:56px;padding:0 16px;border:0;outline:0;background:none;color:var(--ink);font:400 1rem 'Sora',sans-serif;-webkit-appearance:none;appearance:none}
-.trip input::-webkit-date-and-time-value{text-align:left}
-.trip .mark+input{padding-left:0}
-.trip input::placeholder{color:var(--soft);opacity:1}
-.trip .mark{flex:0 0 44px;display:grid;place-items:center}
-.trip .mark i{display:block;width:14px;height:14px;border:4px solid var(--ink);background:#fff}
-.trip .mark .start{border-radius:50%}
-.trip .here{display:grid;place-items:center;width:52px;height:56px;border:0;background:none;cursor:pointer}
-.trip .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(156px,1fr));gap:0 8px}
+/* ---------- Booking form ---------- */
+.form{max-width:483px;margin:clamp(22px,2.6vw,36px) auto 0}
+.form>*+*{margin-top:12px}
+.form fieldset{min-width:0;border:0}
+.form legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px}
+.field{position:relative;display:block;text-align:left}
+.field input{display:block;width:100%;min-width:0;height:56px;padding:18px 16px 0;border:1px solid #86868b;border-radius:14px;background:#fff;color:var(--ink);font:400 1.0625rem 'Sora',sans-serif;-webkit-appearance:none;appearance:none}
+.field input:focus{outline:2px solid var(--ink);outline-offset:-2px}
+.field input[type="date"],.field input[type="time"]{position:relative;display:flex;align-items:center}
+.field input::-webkit-date-and-time-value{margin:0;text-align:left}
+.field input::-webkit-calendar-picker-indicator{position:absolute;right:16px;top:50%;margin:-10px 0 0;opacity:.6;cursor:pointer}
+.field input:-webkit-autofill{-webkit-text-fill-color:var(--ink);box-shadow:inset 0 0 0 60px #fff}
+.field span{position:absolute;left:17px;top:17px;color:var(--soft);line-height:22px;white-space:nowrap;pointer-events:none;transform:translateY(-8px) scale(.71);transform-origin:0 0;transition:transform .15s ease}
+.field input:placeholder-shown:not(:focus)+span,.empty input:not(:focus)+span{transform:none}
+.empty input:not(:focus){color:transparent}
+.empty input:not(:focus)::-webkit-datetime-edit{opacity:0}
+.wrong{display:block;margin:6px 4px 0;color:#d70015;font-size:.8125rem;line-height:1.4}
+.bad input{border-color:#d70015}
+.bad span{color:#d70015}
+.switch{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--tint-2)}
+.switch label,.week label{position:relative;cursor:pointer}
+.switch input,.week input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.switch span,.week span{display:grid;place-items:center;font-size:.9375rem;font-weight:600;transition:background .2s,box-shadow .2s}
+.switch span{height:42px;border-radius:999px}
+.switch input:checked+span{background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.16)}
+.week{display:flex;flex-wrap:wrap;justify-content:space-between;animation:appear .35s ease both}
+.week[hidden]{display:none}
+.week span{width:clamp(36px,11.4vw,48px);height:clamp(36px,11.4vw,48px);border-radius:50%;background:var(--tint-2)}
+.week input:checked+span{background:var(--brand)}
+.week .wrong{width:100%;text-align:center}
+.switch input:focus-visible+span,.week input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.form .button{min-width:160px;margin-top:clamp(20px,2.2vw,28px)}
+.form .button:disabled{opacity:.6;cursor:default}
+.failed{color:#d70015}
+.failed a{font-weight:600;text-underline-offset:.2em}
+.questions{margin-top:clamp(20px,2.2vw,28px);color:var(--soft);font-size:.875rem}
+.questions a{text-underline-offset:.2em}
+.booked h1{outline:0}
 
 /* ---------- With a mouse ---------- */
 @media(hover:hover){
@@ -204,7 +224,7 @@ footer .social svg{width:22px;height:22px;fill:var(--ink)}
 @media(hover:none){#map .maplibregl-ctrl-group{display:none}}
 
 @media(prefers-reduced-motion:reduce){
-  main.moved>section.active,.drop .options,.icons,.school .car,.school .days div,.clock,.clock .minute,.globe{animation:none}
+  main.moved>section.active,.drop .options,.icons,.week,.school .car,.school .days div,.clock,.clock .minute,.globe{animation:none}
   .school .days div{background:var(--brand);color:var(--ink)}
   .clock{--time:120deg}
   .clock .minute{transform:rotate(120deg)}
@@ -233,14 +253,14 @@ footer .social svg{width:22px;height:22px;fill:var(--ink)}
   </a>
 </header>
 
-<!-- Each page is a <section>. mkride.co.uk/#contact shows contact-section, and so on.
+<!-- Each page is a <section>. mkride.co.uk/#book shows book-section, and so on.
      data-title goes in front of "MK Ride" in the browser tab. -->
 <main>
 
 <section id="home-section" class="active">
   <h1>Free <span class="keep">ride-share</span> service</h1>
-  <p class="lead">Covering Milton Keynes</p>
-  <a class="button" href="#contact">Book</a>
+  <a class="button" href="#book">Book</a>
+  <h2 class="covering">Covering Milton Keynes</h2>
   <div id="map"></div>
 </section>
 
@@ -272,7 +292,7 @@ footer .social svg{width:22px;height:22px;fill:var(--ink)}
       <p class="answer"><span>Passengers are expected to ride in the <b>back seat</b> of the vehicle.</span></p>
     </div>
   </div>
-  <a class="button" href="#contact">Book</a>
+  <a class="button" href="#book">Book</a>
   <details class="drop">
     <summary>Report a concern<svg><use href="#i-down"/></svg></summary>
     <div class="options">
@@ -290,7 +310,7 @@ footer .social svg{width:22px;height:22px;fill:var(--ink)}
       <div class="days"><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div></div>
     </div>
   </div>
-  <a class="button" href="#contact">Book</a>
+  <a class="button" href="#book">Book</a>
 </section>
 
 <section id="parents-section" data-title="How it works">
@@ -309,7 +329,7 @@ footer .social svg{width:22px;height:22px;fill:var(--ink)}
       <p class="answer"><span>No rushing out the door, <b>no traffic, parking or waiting</b> at the gates, and no worrying about <b>buses, bikes or walking routes.</b> Just a safe, reliable ride.</span></p>
     </div>
   </div>
-  <a class="button" href="#contact">Book</a>
+  <a class="button" href="#book">Book</a>
 </section>
 
 <section id="environment-section" data-title="How it works">
@@ -322,7 +342,7 @@ footer .social svg{width:22px;height:22px;fill:var(--ink)}
       <p class="answer"><span>Ride-sharing means <b>fewer cars on the road.</b> Children from the same school share one ride, instead of every family making its own trip. That means <b>less traffic and pollution</b> at the school gates, and <b>lower emissions</b>.</span></p>
     </div>
   </div>
-  <a class="button" href="#contact">Book</a>
+  <a class="button" href="#book">Book</a>
 </section>
 
 <section id="pickup-section" data-title="Safety">
@@ -332,13 +352,13 @@ footer .social svg{width:22px;height:22px;fill:var(--ink)}
     <div class="card"><h2>Waiting</h2><p>Our driver will wait for the rider for up to 5 mins beyond the pickup time before departing</p></div>
     <div class="card"><h2>Bookings</h2><p>Bookings &amp; cancellations must be made at least 24hrs in advance</p></div>
   </div>
-  <a class="button" href="#contact">Book</a>
+  <a class="button" href="#book">Book</a>
 </section>
 
 <section id="pricing-section" data-title="Legal">
   <h1>Pricing</h1>
   <p class="lead">MK Ride rides are entirely free.</p>
-  <a class="button" href="#contact">Book</a>
+  <a class="button" href="#book">Book</a>
 </section>
 
 <section id="pricing-more-info-section" data-title="Pricing - More info">
@@ -348,7 +368,7 @@ footer .social svg{width:22px;height:22px;fill:var(--ink)}
     <p>From January 1st, 2027, it will be possible to donate, purchase merchandise, and view relevant ads, to help the service remain free.</p>
     <p>There are no other costs. MK Ride is non-commercial, it does not aim to achieve profit. <a href="#about">Learn more</a></p>
   </div>
-  <a class="button" href="#contact">Book</a>
+  <a class="button" href="#book">Book</a>
 </section>
 
 <section id="about-section" data-title="Legal">
@@ -358,27 +378,51 @@ footer .social svg{width:22px;height:22px;fill:var(--ink)}
     <p>It is non-commercial, run by volunteers with the aim of providing freedom to go to school.</p>
     <p>MK Ride organises students and parent drivers, attending the same school, to <span class="keep">ride-share</span> in a simple, safe, and reliable way.</p>
   </div>
-  <a class="button" href="#contact">Book</a>
+  <a class="button" href="#book">Book</a>
 </section>
 
 <section id="opening-hours-section" data-title="Contact">
   <h1>Opening Hours</h1>
   <p class="lead">We organise journeys anytime between <span class="keep">7am-7pm</span>, 7 days a week</p>
-  <a class="button" href="#contact">Book</a>
+  <a class="button" href="#book">Book</a>
 </section>
 
-<section id="contact-section" data-title="Contact">
-  <h1>Contact</h1>
-  <a class="button" href="mailto:bookings@mkride.co.uk?subject=Book%20a%20ride&amp;body=Pickup%20date%20and%20time%3A%20%0D%0APickup%20address%3A%20%0D%0ADestination%20address%3A%20%0D%0AOne-off%20or%20repeating%3A%20">Email bookings@mkride.co.uk</a>
-  <details class="drop">
-    <summary>Helpful info<svg><use href="#i-down"/></svg></summary>
-    <ul class="icons">
-      <li><svg class="icon"><use href="#i-clock"/></svg>Pickup time</li>
-      <li><svg class="icon"><use href="#i-house"/></svg>Pickup address</li>
-      <li><svg class="icon"><use href="#i-pin"/></svg>Destination address</li>
-      <li><svg class="icon"><use href="#i-repeat"/></svg><span class="keep">One-off</span> or repeating</li>
-    </ul>
-  </details>
+<section id="book-section" data-title="Book">
+  <div class="asking">
+    <h1>Book a ride</h1>
+    <form id="booking" class="form" novalidate>
+      <label class="field"><input name="from" type="text" autocomplete="street-address" enterkeyhint="next" placeholder=" "><span>Pickup address</span></label>
+      <label class="field"><input name="to" type="text" autocomplete="off" enterkeyhint="next" placeholder=" "><span>Destination</span></label>
+      <fieldset class="switch">
+        <legend>How often</legend>
+        <label><input type="radio" name="trip" value="One-off" checked><span>One-off</span></label>
+        <label><input type="radio" name="trip" value="Repeating"><span>Repeating</span></label>
+      </fieldset>
+      <fieldset class="week" hidden>
+        <legend>Which days</legend>
+        <label><input type="checkbox" name="day" value="Mon" aria-label="Monday" checked><span>M</span></label>
+        <label><input type="checkbox" name="day" value="Tue" aria-label="Tuesday" checked><span>T</span></label>
+        <label><input type="checkbox" name="day" value="Wed" aria-label="Wednesday" checked><span>W</span></label>
+        <label><input type="checkbox" name="day" value="Thu" aria-label="Thursday" checked><span>T</span></label>
+        <label><input type="checkbox" name="day" value="Fri" aria-label="Friday" checked><span>F</span></label>
+        <label><input type="checkbox" name="day" value="Sat" aria-label="Saturday"><span>S</span></label>
+        <label><input type="checkbox" name="day" value="Sun" aria-label="Sunday"><span>S</span></label>
+      </fieldset>
+      <div class="two">
+        <label class="field empty"><input name="date" type="date"><span>Date</span></label>
+        <label class="field empty"><input name="time" type="time" min="07:00" max="19:00"><span>Pickup time</span></label>
+      </div>
+      <label class="field"><input name="name" type="text" autocomplete="name" enterkeyhint="next" placeholder=" "><span>Your name</span></label>
+      <label class="field"><input name="mobile" type="tel" autocomplete="tel" enterkeyhint="done" placeholder=" "><span>Mobile number</span></label>
+      <button class="button" type="submit">Book</button>
+      <p class="failed" role="alert" hidden>That didn’t send. <a href="mailto:bookings@mkride.co.uk">Send it by email</a></p>
+    </form>
+  </div>
+  <div class="booked" hidden>
+    <h1 tabindex="-1">Request sent</h1>
+    <p class="lead">We’ll text you to confirm.</p>
+  </div>
+  <p class="questions">Questions? <a href="mailto:bookings@mkride.co.uk">bookings@mkride.co.uk</a></p>
 </section>
 
 <section id="drive-section" data-title="Drive">
@@ -431,34 +475,13 @@ footer .social svg{width:22px;height:22px;fill:var(--ink)}
   <p class="text long">(cannot charge for journeys, otherwise it counts as 'hire for reward' which requires regulation as taxi which 10x's the costs to levels people don't want to pay. So the only way to keep it cheap enough/free for people is to only finance with the above ways, to avoid regulation)</p>
 </section>
 
-<section id="request-section" data-title="request">
-  <h1>Request a trip</h1>
-  <p class="lead">Milton Keynes, GB</p>
-  <div class="trip">
-    <div class="pills">
-      <button class="pill" type="button" aria-pressed="true">Taxi</button>
-      <button class="pill" type="button" aria-pressed="false">School run</button>
-    </div>
-    <div class="pills">
-      <button class="pill" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5v5.4l4 2.3-.8 1.3-4.7-2.7V7H13Z"/></svg>One-off</button>
-      <button class="pill" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.7 6.3A8 8 0 0 0 4 12H2l3.5 3.5L9 12H6a6 6 0 0 1 10.3-4.2L17.7 6.3ZM18.5 8.5 15 12h3a6 6 0 0 1-10.3 4.2l-1.4 1.5A8 8 0 0 0 20 12h2l-3.5-3.5Z"/></svg>Recurring</button>
-    </div>
-    <div class="places">
-      <div class="row">
-        <div class="mark"><i class="start"></i></div>
-        <input type="text" autocomplete="off" placeholder="Pick-up location" aria-label="Pick-up location">
-        <button class="here" type="button" title="Use my location" aria-label="Use my location"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8-8-2Z"/></svg></button>
-      </div>
-      <div class="row">
-        <div class="mark"><i></i></div>
-        <input type="text" autocomplete="off" placeholder="Drop-off location" aria-label="Drop-off location">
-      </div>
-    </div>
-    <div class="two">
-      <div><label for="date">Date</label><div class="row"><input type="date" id="date"></div></div>
-      <div><label for="time">Pick-up time</label><div class="row"><input type="time" id="time" value="08:00"></div></div>
-    </div>
-    <button class="button" type="button">See prices</button>
+<section id="privacy-section" data-title="Privacy">
+  <h1>Privacy</h1>
+  <p class="lead">We use your details to arrange your ride, and for nothing else.</p>
+  <div class="text">
+    <p>We share them with your driver, so they can pick you up. We don’t ask for your child’s name.</p>
+    <p>What you send reaches us by email through FormSubmit, which keeps a copy for 30 days. We delete your details once we no longer need them for your rides.</p>
+    <p>To see, change or delete them, email <a href="mailto:bookings@mkride.co.uk">bookings@mkride.co.uk</a>. MK Ride is run by MK Chess Ltd. You can also complain to the <a href="https://ico.org.uk/make-a-complaint/">ICO</a>.</p>
   </div>
 </section>
 
@@ -478,15 +501,15 @@ footer .social svg{width:22px;height:22px;fill:var(--ink)}
     <div>
       <h2>Get involved</h2>
       <ul>
-        <li><a href="#contact">Ride</a></li>
+        <li><a href="#book">Ride</a></li>
         <li><a href="#drive">Drive</a></li>
       </ul>
     </div>
     <div>
       <h2>Solutions</h2>
       <ul>
-        <li><a href="#contact">School run</a></li>
-        <li><a href="#contact">Commute</a></li>
+        <li><a href="#book">School run</a></li>
+        <li><a href="#book">Commute</a></li>
       </ul>
     </div>
   </nav>
@@ -495,7 +518,7 @@ footer .social svg{width:22px;height:22px;fill:var(--ink)}
       <a href="https://www.facebook.com/mkride.co.uk" aria-label="Facebook"><svg viewBox="0 0 40 40"><path d="M38,20.1c0-9.9-8.1-18-18-18S2,10.1,2,20.1s5.8,15.5,13.7,17.5v-12h-3.7v-5.5h3.7v-2.4c0-6.1,2.8-9,8.8-9s3.1.2,3.9.4v5c-.4,0-1.2,0-2.1,0-3,0-4.1,1.1-4.1,4v1.9h5.9l-1,5.5h-4.9v12.4c8.9-1.1,15.8-8.7,15.8-17.9Z"/></svg></a>
       <a href="https://www.linkedin.com/company/mkride" aria-label="LinkedIn"><svg viewBox="0 0 40 40"><path d="M12.1,13.8v19.1H5.7V13.8C5.7,13.8,12.1,13.8,12.1,13.8z M12.5,7.9c0,0.9-0.3,1.7-1,2.4c-0.7,0.6-1.5,0.9-2.6,0.9h0 c-1.1,0-1.9-0.3-2.5-0.9c-0.6-0.6-1-1.4-1-2.4c0-1,0.3-1.7,1-2.4S7.9,4.6,9,4.6s1.9,0.3,2.6,0.9S12.5,6.9,12.5,7.9z M35,22v11h-6.4 V22.7c0-1.4-0.3-2.4-0.8-3.2c-0.5-0.8-1.3-1.1-2.4-1.1c-0.8,0-1.5,0.2-2,0.7c-0.5,0.4-1,1-1.2,1.7c-0.1,0.4-0.2,0.9-0.2,1.6v10.7 h-6.4c0-5.1,0-9.3,0-12.5s0-5.1,0-5.7l0-0.9H22v2.8h0c0.3-0.4,0.5-0.8,0.8-1.1c0.3-0.3,0.6-0.6,1.1-1c0.5-0.4,1-0.6,1.7-0.8 c0.7-0.2,1.4-0.3,2.2-0.3c2.2,0,4,0.7,5.3,2.2C34.4,17,35,19.1,35,22L35,22z"/></svg></a>
     </div>
-    <a href="https://mkchess.co.uk/">© 2026 MK Chess Ltd.</a>
+    <p><a href="https://mkchess.co.uk/">© 2026 MK Chess Ltd.</a> &nbsp;·&nbsp; <a href="#privacy">Privacy</a></p>
   </div>
 </footer>
 
@@ -508,9 +531,12 @@ footer .social svg{width:22px;height:22px;fill:var(--ink)}
   var home = document.getElementById('home-section');
   var current = home;
 
+  // Pages that have moved: their old addresses still work
+  var moved = { contact: 'book', request: 'book' };
+
   function wanted() {
     var name = location.hash.slice(1).split('?')[0].toLowerCase();
-    var section = document.getElementById((name || 'home') + '-section');
+    var section = document.getElementById((moved[name] || name || 'home') + '-section');
     if (!section) history.replaceState(null, '', '#');
     return section || home;
   }
@@ -521,6 +547,7 @@ footer .social svg{width:22px;height:22px;fill:var(--ink)}
     current = section;
     document.title = section.dataset.title ? section.dataset.title + ' - ' + siteTitle : siteTitle;
     if (section === home) startMap();
+    if (section.id === 'book-section') newBooking();
   }
 
   function toTop() {
@@ -552,6 +579,161 @@ footer .social svg{width:22px;height:22px;fill:var(--ink)}
       card.querySelector('.more').setAttribute('aria-expanded', card.classList.toggle('open'));
     });
   });
+
+  /* ---------- Booking form ---------- */
+  // FormSubmit (formsubmit.co) emails each booking to this address. It is free and has no account. The first booking
+  // makes it email an "Activate Form" link there, and it delivers nothing until that link is tapped.
+  var BOOKINGS = 'bookings@mkride.co.uk';
+  var OPENS = '07:00', CLOSES = '19:00';  // same as the Opening Hours page
+  var NOTICE = 24 * 60 * 60 * 1000;       // same as the Ride Policies page: 24 hours
+
+  var form = document.getElementById('booking');
+  var fields = form.elements;
+  var asking = document.querySelector('.asking');
+  var booked = document.querySelector('.booked');
+  var failed = form.querySelector('.failed');
+  var send = form.querySelector('.button');
+  var week = form.querySelector('.week');
+
+  function value(name) { return fields[name].value.trim(); }
+  function repeats() { return fields.trip.value === 'Repeating'; }
+  function chosenDays() {
+    return Array.from(fields.day).filter(function (day) { return day.checked; }).map(function (day) { return day.value; });
+  }
+
+  // What is wrong with each answer, if anything
+  var wrong = {
+    from: function () { return value('from') ? '' : 'Enter your pickup address'; },
+    to: function () { return value('to') ? '' : 'Enter your destination'; },
+    day: function () { return !repeats() || chosenDays().length ? '' : 'Choose at least one day'; },
+    date: function () {
+      if (!value('date')) return 'Choose a date';
+      return new Date(value('date') + 'T' + (value('time') || CLOSES)) < Date.now() + NOTICE ? 'Book at least 24 hours ahead' : '';
+    },
+    time: function () {
+      if (!value('time')) return 'Choose a time';
+      return value('time') < OPENS || value('time') > CLOSES ? 'Choose 7am to 7pm' : '';
+    },
+    name: function () { return value('name') ? '' : 'Enter your name'; },
+    mobile: function () {
+      var number = value('mobile').replace(/[^\d+]/g, '');
+      if (!number) return 'Enter your mobile number';
+      return /^(07\d{9}|(\+|00)[1-9]\d{7,13})$/.test(number) ? '' : 'Check your mobile number';
+    }
+  };
+
+  // Shows or clears the message under one answer, and says whether that answer is fine
+  function check(name) {
+    var box = name === 'day' ? week : fields[name].closest('.field');
+    var note = box.querySelector('.wrong');
+    var message = wrong[name]();
+    if (message && !note) {
+      note = document.createElement('small');
+      note.className = 'wrong';
+      box.appendChild(note);
+    }
+    if (note) message ? note.textContent = message : note.remove();
+    box.classList.toggle('bad', !!message);
+    if (name !== 'day') fields[name].setAttribute('aria-invalid', !!message);
+    return !message;
+  }
+
+  // Keeps the form in step with its answers
+  function refresh() {
+    week.hidden = !repeats();
+    fields.date.nextElementSibling.textContent = repeats() ? 'First date' : 'Date';
+    ['date', 'time'].forEach(function (name) { fields[name].parentNode.classList.toggle('empty', !fields[name].value); });
+  }
+
+  function newBooking() {
+    asking.hidden = false;
+    booked.hidden = true;
+    refresh();
+  }
+
+  form.addEventListener('input', function (event) {
+    refresh();
+    failed.hidden = true;
+    // Once a message is showing it goes as soon as the answer is right
+    Object.keys(wrong).forEach(function (name) {
+      var box = name === 'day' ? week : fields[name].closest('.field');
+      if (box.classList.contains('bad')) check(name);
+    });
+  });
+
+  // Return on the keyboard goes to the next answer
+  form.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter' || !event.target.closest('.field')) return;
+    var all = Array.from(form.querySelectorAll('.field input'));
+    var next = all[all.indexOf(event.target) + 1];
+    if (next) {
+      event.preventDefault();
+      next.focus();
+    }
+  });
+
+  // With a mouse, a click anywhere in the date or time opens the picker
+  ['date', 'time'].forEach(function (name) {
+    fields[name].addEventListener('click', function () {
+      if (matchMedia('(hover:hover)').matches && this.showPicker) try { this.showPicker(); } catch (e) { /* it opens by itself */ }
+    });
+  });
+
+  // What the email says, one line for each answer
+  function details() {
+    var date = new Date(value('date') + 'T' + value('time'));
+    var hour = date.getHours();
+    var trip = {};
+    trip['Pickup address'] = value('from');
+    trip['Destination'] = value('to');
+    trip['How often'] = repeats() ? 'Every ' + chosenDays().join(', ') : 'One-off';
+    trip[repeats() ? 'First date' : 'Date'] = date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(',', '');
+    trip['Pickup time'] = (hour % 12 || 12) + ':' + ('0' + date.getMinutes()).slice(-2) + (hour < 12 ? 'am' : 'pm');
+    trip['Name'] = value('name');
+    trip['Mobile'] = value('mobile');
+    return trip;
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (send.disabled) return;
+    var bad = Object.keys(wrong).filter(function (name) { return !check(name); });
+    if (bad.length) return (bad[0] === 'day' ? fields.day[0] : fields[bad[0]]).focus();
+
+    var trip = details();
+    var subject = 'Ride for ' + trip.Name + ', ' + (trip.Date || trip['First date']) + ', ' + trip['Pickup time'];
+    var message = Object.keys(trip).map(function (label) { return label + ': ' + trip[label]; }).join('\r\n');
+    failed.hidden = true;
+    send.disabled = true;
+    send.textContent = 'Sending…';
+
+    fetch('https://formsubmit.co/ajax/' + BOOKINGS, {
+      method: 'POST',
+      referrerPolicy: 'origin',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, trip)),
+      signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined
+    }).then(function (answer) {
+      return answer.json();
+    }).then(function (answer) {
+      if (String(answer.success) !== 'true') throw new Error(answer.message);
+      form.reset();
+      refresh();
+      asking.hidden = true;
+      booked.hidden = false;
+      scrollTo(0, 0);
+      booked.querySelector('h1').focus({ preventScroll: true });
+    }).catch(function () {
+      // Nothing is lost if it can't be sent: the link opens an email with every answer filled in
+      failed.querySelector('a').href = 'mailto:' + BOOKINGS + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
+      failed.hidden = false;
+    }).then(function () {
+      send.disabled = false;
+      send.textContent = 'Book';
+    });
+  });
+
+  fields.date.min = new Date(Date.now() + NOTICE).toLocaleDateString('en-CA');  // en-CA writes 2027-01-31
 
   /* ---------- Coverage map on the home page (MapLibre + OpenFreeMap, no key needed) ---------- */
   var MAPLIBRE = 'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl';
