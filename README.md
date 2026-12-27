@@ -22,4 +22,4 @@ Pickup address and Destination suggest Milton Keynes streets, schools, stations 
 
 - **Keeping it current:** run `tools/addresses.py` two or three times a year, for new streets. The start of the script has short lists to edit by hand: well-known places, estates and corrections.
 - **What it doesn't know:** which house numbers exist. It keeps the number people type, and adds a postcode only when it is certain.
-- **"Data: OS, Royal Mail":** the licence of the free data asks for this credit. It opens the list, which starts with the full wording.
+- **The Credits page:** the licence of the free data asks for it, so keep it linked in the footer. When you remake the list, change the year there too.
