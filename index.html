@@ -394,9 +394,9 @@ footer .social svg{width:22px;height:22px;fill:var(--ink)}
   <a class="button" href="#book">Request</a>
 </section>
 
-<section id="book-section" data-title="Book">
+<section id="book-section" data-title="Request">
   <div class="asking">
-    <h1>Book a ride</h1>
+    <h1>Request a ride</h1>
     <form id="booking" class="form" novalidate>
       <!-- &#8203; is an invisible space. Chrome puts its own list on top of ours when it can read the word "address" here. -->
       <div class="suggest"><label class="field"><input name="from" type="text" aria-label="Pickup address" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder=" "><span>Pickup add&#8203;ress</span></label></div>
@@ -631,7 +631,7 @@ footer .social svg{width:22px;height:22px;fill:var(--ink)}
     day: function () { return !repeats() || chosenDays().length ? '' : 'Choose at least one day'; },
     date: function () {
       if (!value('date')) return 'Choose a date';
-      return new Date(value('date') + 'T' + (value('time') || CLOSES)) < Date.now() + NOTICE ? 'Book at least 24 hours ahead' : '';
+      return new Date(value('date') + 'T' + (value('time') || CLOSES)) < Date.now() + NOTICE ? 'Request at least 24 hours ahead' : '';
     },
     time: function () {
       if (!value('time')) return 'Choose a time';
